@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>WWTP equipment manufacturers: knowledge graph</title>
+<style>
+:root{--bg:#ffffff;--panel:#f6f7f8;--elev:#ffffff;--text:#1d2329;--muted:#5b6670;--border:#d6dbdf;--other:#9aa3ab;--slate:#4A5866;--red:#C8102E;}
+@media (prefers-color-scheme: dark){:root{--bg:#15181b;--panel:#1d2125;--elev:#23282d;--text:#e6e9ec;--muted:#a3adb6;--border:#363d44;--other:#6f7a84;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.45}
+main{max-width:1280px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.summary{color:var(--muted);margin:0 0 16px}
+section{margin-top:28px}
+.callout{border-left:4px solid var(--slate);background:var(--panel);padding:10px 14px;border-radius:4px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0}
+a{color:var(--text);text-decoration:underline;text-decoration-color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:4px;min-width:240px}
+.field label{font-size:12px;color:var(--muted)}
+select,input[type=search]{font:inherit;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text)}
+.toggles{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;align-items:center}
+.toggles label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+button{font:inherit;padding:5px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);cursor:pointer}
+button:hover{background:var(--panel)}
+button:disabled{opacity:.45;cursor:default}
+button.quiet{border-color:transparent;text-decoration:underline;text-decoration-color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--border)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--slate);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px}
+.legend div{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}
+svg.graph{width:100%;height:auto;display:block;margin-top:12px}
+.caption,.note{color:var(--muted);font-size:12.5px;margin:4px 0 10px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--border)}
+th{font-weight:600;color:var(--muted);white-space:nowrap}
+td.crit{color:var(--red);font-weight:600}
+.props{display:grid;grid-template-columns:max-content 1fr;gap:4px 18px;margin:0 0 10px}
+.props dt{color:var(--muted)}
+.props dd{margin:0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.metric{border:1px solid var(--border);border-radius:8px;padding:10px 12px}
+.metric b{display:block;font-size:22px}
+.metric span{color:var(--muted);font-size:12px}
+details summary{cursor:pointer;font-size:19px;font-weight:600;border-bottom:1px solid var(--border);padding-bottom:6px}
+.srclist{columns:3;font-size:12.5px;padding-left:18px}
+.pager{display:flex;gap:12px;align-items:center;margin-top:8px;color:var(--muted);font-size:12.5px}
+@media (max-width:720px){.metrics{grid-template-columns:repeat(2,1fr)}.srclist{columns:1}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// ===== DATA BLOCK (compact tuples; generated from graph.json by emit2.py). Replace down to END DATA BLOCK to refresh. =====
+const AS_OF = "Dec 11, 2026";
+const AREAS = [["pumps","Pumps and blowers"],["screens","Screens and grit"],["clarifiers","Clarifiers and mechanical treatment"],["aeration","Aeration and diffusers"],["membranes","Membranes"],["solids","Solids handling"],["biogas","Digesters, biogas and RNG"],["odor","Odor control"],["disinfection","UV and chemical disinfection"],["valves","Valves, gates and actuators"],["motors","Motors and drives"],["electrical","Electrical gear"],["instruments","Instrumentation and analyzers"],["scada","SCADA and controls"],["other","Other / Collection"]];
+// manufacturer: [id, label, [[areaCode, products (empty=not yet researched, *=listed under area in directory), src]], parent, own, {p: parentId, q: pendingAcquirerId, b: booth2026, b5: booth2025, w: directory name, nl: not-listed note, n: news}]
+const MFR_ROWS = [
+  ["flygt","Flygt / Godwin (Xylem)",[["PB","Submersible wastewater pumps and mixers; bypass pumps; BABA-compliant Flygt line",0]],"Xylem Inc. (NYSE: XYL)","v",{"p":"xylem","b":"4528","w":"Flygt, Xylem","n":[["Published","BABA-compliant Flygt pumps and mixers program page",0]]}],
+  ["cornellroper","Cornell Pump / Roper Pump (Xylem)",[["PB","Solids-handling and suction-lift pumps; purchased from Indicor (~$1.5B)",1]],"Xylem Inc. (closed Nov 9, 2026)","v",{"p":"xylem","b":"6913","w":"Cornell Pump Company"}],
+  ["grundfos","Grundfos",[["PB","Submersible wastewater pumps; dosing pumps; dedicated BABA product line announced Nov 2025",2],["MB","Packaged municipal/industrial wastewater treatment (formerly Newterra; brand moved to Grundfos Aug 2026)",3]],"Grundfos (Denmark)","v",{"b":"6339","n":[["Nov 2025","Key submersible wastewater pumps offered as a BABA-compliant dedicated line",2]]}],
+  ["ksb","KSB",[["PB","Submersible and dry-pit wastewater pumps",4]],"KSB SE & Co. KGaA","v",{"b":"3437","w":"KSB, Inc."}],
+  ["vaughan","Vaughan Company",[["PB","Chopper pumps for solids-laden flows",5]],"Not verified","n",{"b":"2717"}],
+  ["sulzer","Sulzer (ABS)",[["PB","Submersible sewage pumps, mixers, turbocompressors",6],["AE","Aeration equipment and turbocompressors",6],["CL","*",95]],"Sulzer Ltd","v",{"b":"1613","w":"Sulzer"}],
+  ["gormanrupp","Gorman-Rupp",[["PB","Self-priming and submersible pumps, lift stations",7]],"The Gorman-Rupp Company","v",{"b":"3129","w":"Gorman-Rupp Pumps"}],
+  ["smithloveless","Smith & Loveless",[["PB","Packaged lift stations, pumps, headworks",8],["SG","Grit systems; CST Model FS horizontal drum fine screen (Oct 2026)",9]],"Not verified","n",{"b":"4452","w":"Smith & Loveless Inc","n":[["Oct 14, 2026","CST Model FS in-channel horizontal drum fine screen introduced",9]]}],
+  ["aerzen","Aerzen",[["PB","Positive-displacement, hybrid and turbo blowers; BABA blower line launched May 2025",10],["AE","*",95]],"Aerzener Maschinenfabrik (Germany)","v",{"b":"1601","w":"Aerzen USA Corp.","n":[["May 2025","Aerzen USA launched BABA-compliant blowers and controls",10]]}],
+  ["kaeser","Kaeser",[["PB","Rotary lobe and rotary screw blowers",11]],"Kaeser Kompressoren","v",{"b":"4041","b5":"booth n/a in text","w":"Kaeser Compressors"}],
+  ["atlascopco","Atlas Copco",[["PB","Screw and turbo blowers",12]],"Atlas Copco AB","v",{"b":"1753","w":"Atlas Copco Compressors"}],
+  ["ingersoll","Ingersoll Rand",[["PB","Blowers",13]],"Ingersoll Rand Inc.","v",{"nl":"Not on the WEFTEC 2026 listing (baseline first-pass entry)"}],
+  ["lonestar","Lone Star Blower / Lone Star Turbo (Ingersoll Rand)",[["PB","Blower technologies, rental and service",13]],"Ingersoll Rand Inc. (acquired Aug 2026)","v",{"p":"ingersoll","b":"1901","w":"Lone Star Turbo"}],
+  ["howden","Howden",[["PB","Blowers",14]],"Baker Hughes (via Chart Industries, closed Jul 16, 2026)","v",{"p":"chart","b":"7221","b5":"221","w":"Howden, A Chart Industries Company"}],
+  ["inovair","Inovair",[["PB","BABA-compliant high-efficiency blowers (May 2025)",15]],"Not verified","n",{"b":"1153","b5":"5044","w":"Inovair Blowers","n":[["May 26, 2025","BABA-compliant high-efficiency blowers",15]]}],
+  ["huber","Huber Technology",[["SG","Fine screens, grit systems, screenings wash presses",16],["SH","Screw presses, belt dryers",16]],"Huber SE (Germany)","v",{"b":"1529, 2453","b5":"2067/3842","w":"HUBER Technology, LLC"}],
+  ["duperon","Duperon",[["SG","Mechanical bar screens",17]],"Not verified","n",{"b":"4652","w":"Duperon Corporation"}],
+  ["jwc","JWC Environmental",[["SG","Grinders (Muffin Monster), screens; Santa Ana, CA",18]],"Sulzer (acquired Jan 2018)","v",{"p":"sulzer","b":"1613","b5":"booth n/a in text","n":[["Listed","Facility at 2600 S. Garnsey St., Santa Ana",19]]}],
+  ["hydro","Hydro International",[["SG","Grit removal and separation",20]],"Part of a building-materials group (per company site)","s",{"b":"7425","b5":"316","w":"Hydro International, part of Oldcastle Infrastructure"}],
+  ["lakeside","Lakeside Equipment",[["SG","Screens, grit, clarifier equipment",21],["CL","Clarifiers, oxidation ditch equipment",21]],"Not verified","n",{"b":"3429","w":"Lakeside Equipment Corporation"}],
+  ["ovivo","Ovivo",[["SG","Screens, clarifiers, MBR, digester equipment",22],["CL","Clarifiers and mechanical treatment equipment",22],["DG","Digester covers and mixing",22],["MB","*",95]],"Not verified","n",{"b":"2829","w":"Ovivo USA LLC"}],
+  ["westech","WesTech Engineering",[["CL","Clarifiers, thickeners, digester covers",23],["DG","Digester covers",23]],"Not verified","n",{"b":"1128","b5":"3926","w":"WesTech Engineering LLC"}],
+  ["walker","Walker Process Equipment",[["CL","Clarifiers, digester mixing and heating",24],["DG","Digester mixing and heating",24]],"McNish Water (per site)","s",{"p":"mcnish","b":"5929","b5":"1417","w":"Walker Process Equip Div of McNish Corp"}],
+  ["aquaaerobic","Aqua-Aerobic Systems",[["CL","Cloth media filtration, SBR, aerators",25],["AE","Mechanical aerators, diffusers",25]],"METAWATER (per site)","s",{"p":"metawater","b":"1939","w":"Aqua-Aerobic Systems, Inc."}],
+  ["sanitaire","Sanitaire (Xylem)",[["AE","Fine and coarse bubble diffusers, aeration control",26]],"Xylem Inc.","v",{"p":"xylem","b":"4528","w":"Sanitaire, Xylem"}],
+  ["edi","EDI (Environmental Dynamics International)",[["AE","Fine and coarse bubble diffusers",27],["SG","*",95],["CL","*",95]],"Axius Water, part of Oldcastle Infrastructure (CRH) (per site)","s",{"p":"axius","b":"7425","w":"EDI, an Axius Water company"}],
+  ["ssi","SSI Aeration",[["AE","Diffusers and aeration systems",28]],"Not verified","n",{"b":"319","w":"SSI Aeration/ Hoffman & Lamson"}],
+  ["veoliawts","Veolia Water Technologies (ZeeWeed)",[["MB","UF and MBR membranes",29],["CL","*",95]],"Veolia (100% of WTS since mid-2025)","v",{"p":"veolia","b":"2229","w":"Veolia"}],
+  ["dupontws","DuPont Water Solutions",[["MB","UF, MBR and RO membranes",30]],"DuPont","v",{"p":"dupont","b":"3661"}],
+  ["kubota","Kubota",[["MB","Submerged flat-sheet MBR",31]],"Kubota Corporation","v",{"b":"3300","w":"Kubota Water and Environment USA"}],
+  ["kochss","Koch Separation Solutions",[["MB","MBR and UF membranes",32]],"Koch","v",{"p":"koch","nl":"Not on the WEFTEC 2026 listing (baseline first-pass entry)"}],
+  ["andritz","ANDRITZ",[["SH","Decanter centrifuges, belt presses, dryers",33]],"ANDRITZ AG","v",{"b":"6939"}],
+  ["alfalaval","Alfa Laval",[["SH","Decanter centrifuges",34]],"Alfa Laval AB","v",{"b":"1829","w":"Alfa Laval Inc."}],
+  ["centrisys","Centrisys/CNP",[["SH","Centrifuges, thickeners, nutrient recovery; Kenosha, WI",35]],"Not verified","n",{"b":"829","b5":"~4216"}],
+  ["fournier","Fournier Industries",[["SH","Rotary presses",36]],"Not verified","n",{"b":"735","w":"Fournier","n":[["Nov 3, 2026","Rotary press in first UK municipal dewatering trial (South West Water)",37]]}],
+  ["komline","Komline",[["SH","Belt presses, gravity belt thickeners, dryers",38],["CL","*",95]],"Not verified","n",{"b":"6139","b5":"booth n/a in text"}],
+  ["schwing","Schwing Bioset",[["SH","Sludge pumps, biosolids handling systems",39]],"Not verified","n",{"b":"3729","w":"Schwing Bioset, Inc."}],
+  ["water374","374Water",[["SH","AirSCWO supercritical water oxidation unit (biosolids/PFAS destruction)",40]],"Not verified","n",{"b":"2254","n":[["Dec 9, 2026","AirSCWO unit delivered to OC San Plant No. 1, Fountain Valley; commissioning next",40]]}],
+  ["cleanwater1","Cleanwater1 (Polyblend, I-Box, Microclor, Monoclor)",[["SH","Polyblend polymer blending/feed for thickening and dewatering",41],["OD","I-Box odor filtration systems",41],["DS","Microclor and Monoclor on-site hypochlorite generation",41]],"Veralto (closed Oct 5, 2026)","v",{"p":"veralto","b":"3606","b5":"booth n/a in text","w":"Cleanwater1, Inc."}],
+  ["anaergia","Anaergia",[["DG","Anaerobic digestion and RNG systems",42]],"Not verified","n",{"b":"4221"}],
+  ["varec","Varec Biogas",[["DG","Biogas safety and gas-handling equipment",43]],"Not verified","n",{"nl":"Not on the WEFTEC 2026 listing (baseline first-pass entry)"}],
+  ["unison","Unison Solutions",[["DG","Biogas conditioning and upgrading",44]],"Not verified","n",{"b":"3110","w":"Unison Solutions, Inc."}],
+  ["greenlane","Greenlane",[["DG","Biogas upgrading to RNG",45]],"Not verified","n",{"nl":"Not on the WEFTEC 2026 listing (baseline first-pass entry)"}],
+  ["calgon","Calgon Carbon",[["OD","Activated carbon odor control",46]],"Kuraray (per site)","s",{"p":"kuraray","b":"1763","b5":"booth n/a in text (NEW)"}],
+  ["purafil","Purafil",[["OD","Chemical filtration media and scrubbers",47]],"Not verified","n",{"b":"1962"}],
+  ["trojan","Trojan Technologies",[["DS","UV disinfection; TrojanUVFocus reuse system (Oct 2026)",48]],"Veralto","v",{"p":"veralto","b":"3517","n":[["Oct 8, 2026","TrojanUVFocus UV system for 1-6 MGD non-potable reuse",48],["Nov 23, 2026","Agreement to buy Nedap's UV business (lamp power supplies and controls); close expected 2027",49]]}],
+  ["wedeco","Wedeco (Xylem)",[["DS","UV and ozone systems",50]],"Xylem Inc.","v",{"p":"xylem","b":"4528","b5":"1221","w":"Wedeco, Xylem"}],
+  ["denora","De Nora",[["DS","On-site hypochlorite generation, chlorination",51]],"Not verified","n",{"b":"2616","w":"De Nora Water Technologies"}],
+  ["bluewhite","Blue-White Industries",[["DS","Chemical metering pumps, flow meters; Huntington Beach, CA",52],["PB","*",95]],"Not verified","n",{"b":"4252, 719","b5":"2242","w":"Blue-White","n":[["Listed","Headquarters and manufacturing, Huntington Beach",52],["Aug 29, 2026","Says lead times on select chemical metering pumps cut to seven business days",53]]}],
+  ["prominent","ProMinent",[["DS","Metering pumps, disinfection systems",54],["PB","*",95]],"Not verified","n",{"b":"3245","w":"ProMinent Fluid Controls, Inc"}],
+  ["dezurik","DeZURIK",[["VG","Plug, butterfly, knife gate, check and air valves; BABA statement",55]],"Not verified","n",{"b":"2416","n":[["Nov 2024","Valves for compliance with BABA (product statement)",55]]}],
+  ["mueller","Mueller Water Products (Henry Pratt)",[["VG","Butterfly, plug and check valves; BABA portfolio",56],["OC","*",95]],"Mueller Water Products","v",{"b":"2601","w":"Mueller Water Products","n":[["Jul 2025","BABA certified product portfolio guide (rev. Jul 2025)",57]]}],
+  ["valmatic","Val-Matic",[["VG","Check, air release and plug valves",58]],"Not verified","n",{"b":"3145","w":"Val-Matic Valve & Mfg. Corp."}],
+  ["rodneyhunt","Rodney Hunt",[["VG","Sluice and slide gates",59]],"Not verified","n",{"b":"641"}],
+  ["rotork","Rotork",[["VG","Electric valve actuators",60]],"Rotork plc; ABB offer pending (close expected 1H 2027)","v",{"q":"abb","b":"1001"}],
+  ["auma","AUMA",[["VG","Electric valve actuators",61]],"AUMA Riester","v",{"b":"6556","w":"AUMA Actuators, Inc."}],
+  ["abb","ABB",[["MD","Motors and variable-frequency drives",62],["EL","Breakers, switchgear, panelboards (lifecycle notice Jul 2026)",63],["SC","*",95]],"ABB Ltd","v",{"b":"4129","n":[["Jul 2026","Electrification lifecycle update: Tmax XT2-XT4 Ekip C-Dip phase-out, T8 discontinuation, several contactors, softstarter spares and ADS panels phasing out (Dec 2026 to 2028)",63],["Jan 2027","M mini contactors: planned 10% price increase",63]]}],
+  ["weg","WEG",[["MD","Motors and drives",64],["EL","*",95]],"WEG S.A.","v",{"b":"5748","b5":"915"}],
+  ["danfoss","Danfoss",[["MD","VLT AQUA Drive",65]],"Danfoss A/S","v",{"b":"9623"}],
+  ["rockwell","Rockwell Automation (Allen-Bradley)",[["MD","PowerFlex drives, motor control",66],["SC","ControlLogix/CompactLogix PLCs, FactoryTalk, ThinManager",66],["EL","*",95]],"Rockwell Automation","v",{"b":"1317","w":"Rockwell Automation","n":[["2026-2027","Trade press flags lifecycle changes for ControlLogix 5570, CompactLogix 5370 and 1769 Compact I/O",67],["Published","BABA portfolio (via authorized distributor page)",68]]}],
+  ["schneider","Schneider Electric (Square D)",[["MD","Altivar drives, motor control",69],["EL","Switchgear, MCCs, breakers, UPS",69],["SC","Modicon PLCs",70]],"Schneider Electric SE","v",{"b":"4641","w":"Schneider Electric","n":[["Published","US plants certified under NEMA Make It American domestic-content program",71]]}],
+  ["siemens","Siemens",[["MD","SINAMICS drives, motors",72],["EL","Switchgear, MCCs, breakers",72],["SC","SIMATIC S7 PLCs, WinCC, TeleControl",72]],"Siemens AG","v",{"nl":"Not on the WEFTEC 2026 listing (baseline first-pass entry)","n":[["Oct 1, 2025","SIMATIC S7-300 and ET 200M discontinued (type cancellation, PM410)",73],["Oct 1, 2025","Phase-out of central S7-400 modules announced (PM400)",74]]}],
+  ["eaton","Eaton",[["EL","Switchgear, MCCs, breakers",75]],"Eaton","v",{"b":"8613"}],
+  ["powell","Powell Industries",[["EL","Custom switchgear and power-control buildings",76]],"Powell Industries","v",{"nl":"Not on the WEFTEC 2026 listing (baseline first-pass entry)"}],
+  ["hitachienergy","Hitachi Energy",[["EL","Transformers, RTUs, grid equipment",77]],"Hitachi Ltd","v",{"p":"hitachi","nl":"Not on the WEFTEC 2026 listing (baseline first-pass entry)"}],
+  ["hach","Hach",[["IA","Online analyzers, lab instruments, controllers",78]],"Veralto","v",{"p":"veralto","b":"3814","n":[["Published","BABA-eligible water quality solutions page",79]]}],
+  ["eh","Endress+Hauser",[["IA","Flow, level, pressure, liquid analysis; liquid-analysis plant in Anaheim, CA",80]],"Endress+Hauser Group","v",{"b":"2309","n":[["Listed","Liquid analysis manufacturing facility, Anaheim",80]]}],
+  ["ysi","YSI / TriOS (Xylem)",[["IA","Water-quality sensors; TriOS optical sensors acquired Jul 2026",1],["PB","*",95],["CL","*",95],["AE","*",95],["DS","*",95]],"Xylem Inc.","v",{"p":"xylem","b":"4528","b5":"1221","w":"YSI, Xylem"}],
+  ["emerson","Emerson (Rosemount)",[["IA","Flow, level, pressure, analytical",81],["SC","Control systems",81],["VG","*",95]],"Emerson","v",{"b":"1329","w":"Emerson"}],
+  ["krohne","KROHNE",[["IA","Electromagnetic flowmeters, level",82]],"Not verified","n",{"b":"4319","w":"Krohne Inc"}],
+  ["isco","Teledyne ISCO",[["IA","Samplers, open-channel flow",83]],"Teledyne","v",{"p":"teledyne","b":"3217"}],
+  ["insitu","In-Situ",[["IA","Water-quality and level instruments",84]],"Veralto (closed Jan 22, 2026)","v",{"p":"veralto","b":"2710","b5":"2609"}],
+  ["smartcover","SmartCover (Badger Meter)",[["IA","Sewer level and lift station monitoring",85]],"Badger Meter, Inc.","v",{"p":"badger","b":"2028","w":"SmartCover"}],
+  ["aveva","AVEVA",[["SC","SCADA and historian software",70]],"Schneider Electric SE","v",{"p":"schneider","nl":"No matching WEFTEC 2026 listing found"}],
+  ["inductive","Inductive Automation",[["SC","Ignition SCADA platform",86]],"Not verified","n",{"nl":"Not on the WEFTEC 2026 listing (baseline first-pass entry)"}],
+  ["proficy","Proficy (iFIX, CIMPLICITY)",[["SC","HMI/SCADA software",87]],"TPG (sale from GE Vernova closed Mar 2, 2026)","v",{"p":"tpg","nl":"Not on the WEFTEC 2026 listing (baseline first-pass entry)"}],
+  ["iconics","ICONICS (Mitsubishi Electric)",[["SC","GENESIS64 HMI/SCADA",88],["MD","*",95],["EL","*",95]],"Mitsubishi Electric","v",{"p":"mitsubishi","b":"1000","w":"Mitsubishi Electric US, Inc., Industrial Automation"}],
+  ["w-abba-pump-parts-service","ABBA Pump Parts & Service",[["MD","",95],["EL","",95],["SC","",95]],"Not verified","n",{"b":"7238"}],
+  ["w-abel-pumps-lp","ABEL Pumps LP",[["PB","",95]],"Not verified","n",{"b":"6723"}],
+  ["w-acme-engineering-products-inc","ACME Engineering Products Inc.",[["SG","",95]],"Not verified","n",{"b":"3134"}],
+  ["w-active-membranes-inc","Active Membranes, Inc.",[["MB","",95]],"Not verified","n",{"b":"256"}],
+  ["w-adams-valves-inc","Adams Valves Inc",[["VG","",95]],"Not verified","n",{"b":"6654"}],
+  ["w-adedge-a-chart-industries-company","AdEdge, A Chart Industries Company",[["CL","",91]],"Chart Industries; Chart closed into Baker Hughes Jul 16, 2026 (per directory listing and deal news)","v",{"p":"chart","b":"7221"}],
+  ["w-advance-products-systems-llc","Advance Products & Systems LLC",[["OC","",95]],"Not verified","n",{"b":"6122"}],
+  ["w-aero-mod-an-axius-water-company","Aero-Mod, an Axius Water company",[["CL","",95],["AE","",95]],"Axius Water, now part of Oldcastle, a CRH company (per directory listing)","v",{"p":"axius","b":"7425"}],
+  ["w-aeron-composite-limited","AERON COMPOSITE LIMITED",[["OC","",95]],"Not verified","n",{"b":"9819"}],
+  ["w-agru-america-inc","AGRU America, Inc.",[["OC","",95]],"Not verified","n",{"b":"7013"}],
+  ["w-airus-blowers-compressors-corp-shandong-huadong-blower-co-lt","Airus Blowers & Compressors Corp (Shandong Huadong Blower Co., Ltd.)",[["PB","",95]],"Not verified","n",{"b":"1958"}],
+  ["w-allied-centrifuge-technologies","Allied Centrifuge Technologies",[["SH","",95]],"Not verified","n",{"b":"9416"}],
+  ["w-alpha-measurement-solutions","AlpHa Measurement Solutions",[["IA","",95]],"Not verified","n",{"b":"4042"}],
+  ["w-america-pure-pipeline-inc","America Pure Pipeline, Inc.",[["OC","",95]],"Not verified","n",{"b":"7822"}],
+  ["w-amiad-water-systems","Amiad Water Systems",[["CL","",95]],"Not verified","n",{"b":"3641"}],
+  ["w-amt-pump-company","AMT Pump Company",[["PB","",95]],"Not verified","n",{"b":"3129"}],
+  ["w-amwell-div-of-mcnish-water","Amwell – Div. of McNish Water",[["CL","",95]],"McNish Water (named in directory listing)","v",{"p":"mcnish","b":"5929"}],
+  ["w-anua","Anua",[["SH","",95],["OD","",95]],"Not verified","n",{"b":"1907"}],
+  ["w-apache-stainless-equipment-corporation","Apache Stainless Equipment Corporation",[["OC","",95]],"Not verified","n",{"b":"8721"}],
+  ["w-apg-neuros","APG-Neuros",[["PB","",95]],"Not verified","n",{"b":"3253"}],
+  ["w-applied-membranes-inc","Applied Membranes Inc.",[["MB","",95]],"Not verified","n",{"b":"6555"}],
+  ["w-aqseptence-group-inc-brands-johnson-screens-and-passavant-ge","Aqseptence Group, Inc. (Brands Johnson Screens and Passavant & Geiger)",[["SG","",95]],"Not verified","n",{"b":"6029"}],
+  ["w-aquametrix","AquaMetrix",[["IA","",95]],"Not verified","n",{"b":"3043"}],
+  ["w-aquasight","Aquasight",[["SC","",95]],"Not verified","n",{"b":"1009"}],
+  ["w-aquatech","Aquatech",[["CL","",95],["MB","",95]],"Not verified","n",{"b":"7446"}],
+  ["w-aquatech-global-rai-amsterdam","Aquatech Global | RAI Amsterdam",[["MB","",95]],"Not verified","n",{"b":"4313"}],
+  ["w-aquisense-inc","AquiSense Inc.",[["DS","",95]],"Not verified","n",{"b":"9412"}],
+  ["w-archer-instruments-llc","Archer Instruments LLC",[["IA","",95]],"Not verified","n",{"b":"8520"}],
+  ["w-aries-clean-technologies","Aries Clean Technologies",[["SH","",95],["DG","",95]],"Not verified","n",{"b":"1360"}],
+  ["w-aries-industries-inc","Aries Industries, Inc.",[["OC","",95]],"Not verified","n",{"b":"535"}],
+  ["w-arjay-engineering","ARJAY Engineering",[["IA","",95]],"Not verified","n",{"b":"9717"}],
+  ["w-armorock-polymer-concrete","Armorock Polymer Concrete",[["OC","",95]],"Not verified","n",{"b":"8213"}],
+  ["w-asahi-america-inc","Asahi/America, Inc.",[["VG","",95],["OC","",95]],"Not verified","n",{"b":"3236"}],
+  ["w-ashland-pump","Ashland Pump",[["PB","",95]],"Not verified","n",{"b":"7313"}],
+  ["w-ast-filters","AST Filters",[["CL","",95]],"Not verified","n",{"b":"1145"}],
+  ["w-astec-norris-screens","Astec | Norris Screens",[["SG","",95]],"Not verified","n",{"b":"9212"}],
+  ["w-asterra","ASTERRA",[["OC","",95]],"Not verified","n",{"b":"2157"}],
+  ["w-atc-diversified-electronics","ATC Diversified Electronics",[["EL","",95]],"Not verified","n",{"b":"6952"}],
+  ["w-atech-innovations-gmbh","atech innovations gmbh",[["CL","",95]],"Not verified","n",{"b":"2554"}],
+  ["w-atlan-stormwater","Atlan Stormwater",[["OC","",95]],"Not verified","n",{"b":"7812"}],
+  ["w-atlantic-ultraviolet-corporation","Atlantic Ultraviolet Corporation",[["DS","",95]],"Not verified","n",{"b":"7243"}],
+  ["w-atlantium-technologies","Atlantium Technologies",[["DS","",95]],"Not verified","n",{"b":"9814"}],
+  ["w-automatic-filters-llc-tekleen","Automatic Filters, LLC - Tekleen",[["CL","",95]],"Not verified","n",{"b":"1434"}],
+  ["w-automation-products-group-inc","Automation Products Group Inc",[["IA","",95]],"Not verified","n",{"b":"1241"}],
+  ["w-barmesa-pumps-llc","Barmesa Pumps LLC",[["PB","",95]],"Not verified","n",{"b":"5923"}],
+  ["w-beck-electric-actuators-harold-beck-sons-inc","Beck Electric Actuators (Harold Beck & Sons, Inc)",[["VG","",95]],"Not verified","n",{"b":"2053","b5":"booth n/a in text"}],
+  ["w-bedford-reinforced-plastics","Bedford Reinforced Plastics",[["OC","",95]],"Not verified","n",{"b":"753"}],
+  ["w-berghof-membrane-technology-gmbh","Berghof Membrane Technology GmbH",[["MB","",95]],"Not verified","n",{"b":"4313","b5":"booth n/a in text"}],
+  ["w-bernard-controls-inc","Bernard Controls, Inc.",[["VG","",95]],"Not verified","n",{"b":"2409","b5":"booth n/a in text"}],
+  ["w-bioair-solutions-llc","BioAir Solutions LLC",[["OD","",95]],"Not verified","n",{"b":"710"}],
+  ["w-biolargo-inc","BioLargo Inc.",[["OD","",95]],"Not verified","n",{"b":"1455"}],
+  ["w-biomicrobics-inc","BioMicrobics, Inc.",[["CL","",95]],"Not verified","n",{"b":"2629","b5":"booth n/a in text"}],
+  ["w-bioprocessh2o","bioprocessH2O",[["CL","",95]],"Not verified","n",{"b":"8523","b5":"booth n/a in text"}],
+  ["w-biorem-technologies-inc","Biorem Technologies Inc",[["OD","",95]],"Not verified","n",{"b":"4046"}],
+  ["w-blacoh-industries","Blacoh Industries",[["PB","",95]],"Not verified","n",{"b":"4367","b5":"654"}],
+  ["w-blue-ribbon-corp","Blue Ribbon Corp",[["IA","Gauges, thermometers and sensors (per company site)",96]],"Not verified","n",{"b":"3734","b5":"2438"}],
+  ["w-blueingreen-a-chart-industries-company","BlueInGreen, A Chart Industries Company",[["AE","",91]],"Chart Industries; Chart closed into Baker Hughes Jul 16, 2026 (per directory listing and deal news)","v",{"p":"chart","b":"7221"}],
+  ["w-boerger-llc","Boerger, LLC",[["PB","",95]],"Not verified","n",{"b":"7339","b5":"2807"}],
+  ["w-bohn-biofilter","Bohn Biofilter",[["OD","",95]],"Not verified","n",{"b":"7239","b5":"842"}],
+  ["w-boll-filter-corporation","Boll Filter Corporation",[["CL","",95]],"Not verified","n",{"b":"9823"}],
+  ["w-bray-international","Bray International",[["VG","",95]],"Not verified","n",{"b":"9829","b5":"4481 (NEW)"}],
+  ["w-brentwood-industries","Brentwood Industries",[["CL","",95]],"Not verified","n",{"b":"6739","b5":"907"}],
+  ["w-bucher-unipektin-ag","Bucher Unipektin AG",[["SH","HPS piston presses for sludge dewatering",97]],"Not verified","n",{"b":"4212","b5":"6711"}],
+  ["w-bundor-valve-technology-co-ltd","BUNDOR VALVE TECHNOLOGY CO.,LTD",[["VG","",95]],"Not verified","n",{"b":"8155"}],
+  ["w-burnham","Burnham",[["DG","",95]],"Not verified","n",{"b":"4565","b5":"772"}],
+  ["w-cambi-inc","CAMBI, Inc",[["SH","",95],["DG","",95]],"Not verified","n",{"b":"6447","b5":"6456"}],
+  ["w-camfil","Camfil",[["OD","",95]],"Not verified","n",{"b":"1162"}],
+  ["w-carboline","Carboline",[["OC","",95]],"Not verified","n",{"b":"2940"}],
+  ["w-cascade-pump-company","Cascade Pump Company",[["PB","",95]],"Not verified","n",{"b":"8620","b5":"booth n/a in text"}],
+  ["w-caterpillar-electric-power","Caterpillar Electric Power",[["EL","",95]],"Not verified","n",{"b":"3159"}],
+  ["w-cci-piping-systems","CCI Piping Systems",[["OC","",95]],"Not verified","n",{"b":"5922"}],
+  ["w-cerafiltec","Cerafiltec",[["MB","",95]],"Not verified","n",{"b":"2662"}],
+  ["w-champion-fiberglass","Champion Fiberglass",[["OC","",95]],"Not verified","n",{"b":"8223"}],
+  ["w-channeline-international-fiber-glass-manufacturing-l-l-c","Channeline International Fiber Glass Manufacturing L.L.C",[["OC","",95]],"Not verified","n",{"b":"9119"}],
+  ["w-charlotte-pipe-and-foundry-infrastructure","Charlotte Pipe and Foundry Infrastructure",[["OC","",95]],"Not verified","n",{"b":"1557"}],
+  ["w-chemical-injection-technologies-inc","Chemical Injection Technologies, Inc",[["DS","",95]],"Not verified","n",{"b":"1245"}],
+  ["w-chemtrac","Chemtrac",[["IA","",95]],"Not verified","n",{"b":"529"}],
+  ["w-chemtrol-a-brand-of-nibco-inc","Chemtrol, A Brand of NIBCO INC.",[["VG","",95],["OC","",95]],"Not verified","n",{"b":"9217","b5":"booth n/a in text"}],
+  ["w-cimon","CIMON",[["SC","",95]],"Not verified","n",{"b":"540"}],
+  ["w-cla-val-company","Cla-Val Company",[["VG","",95]],"Not verified","n",{"b":"7121","b5":"booth n/a in text"}],
+  ["w-clearstream","ClearStream",[["CL","",95]],"Not verified","n",{"b":"7413"}],
+  ["w-cm-controls-pump-vision","CM Controls / PUMP Vision",[["SC","",95]],"Not verified","n",{"b":"2445"}],
+  ["w-composite-access-products","Composite Access Products",[["OC","",95]],"Not verified","n",{"b":"6456"}],
+  ["w-concrete-sealants-inc","Concrete Sealants, Inc.",[["OC","",95]],"Not verified","n",{"b":"6754"}],
+  ["w-continental-blower-llc","Continental Blower LLC",[["PB","",95]],"Not verified","n",{"b":"3945"}],
+  ["w-cordell-dumpster-veyor","Cordell Dumpster-Veyor",[["SH","",95]],"Not verified","n",{"b":"1435"}],
+  ["w-crane-pumps-systems","Crane Pumps & Systems",[["PB","",95]],"Not verified","n",{"b":"6539"}],
+  ["w-cretex-specialty-products","Cretex Specialty Products",[["OC","",95]],"Not verified","n",{"b":"4028"}],
+  ["w-crispin-valve","Crispin Valve",[["VG","",95]],"Not verified","n",{"b":"3739"}],
+  ["w-crom-llc","CROM, LLC",[["OC","",95]],"Not verified","n",{"b":"7857"}],
+  ["w-cst-industries-inc","CST Industries, Inc.",[["OC","",95]],"Not verified","n",{"b":"935"}],
+  ["w-cues-inc","CUES, Inc.",[["OC","",95]],"Not verified","n",{"b":"519"}],
+  ["w-custom-pipe-fabrication","CUSTOM PIPE & FABRICATION",[["OC","",95]],"Not verified","n",{"b":"1137"}],
+  ["w-cutsforth-llc","Cutsforth LLC",[["MD","",95]],"Not verified","n",{"b":"1306"}],
+  ["w-dakota-pump-llc","Dakota Pump LLC",[["PB","",95]],"Not verified","n",{"b":"1919"}],
+  ["w-davcotm-xylem","DAVCO™, Xylem",[["CL","",95]],"Xylem (named in directory listing)","v",{"p":"xylem","b":"4528"}],
+  ["w-desotec","DESOTEC",[["OD","",95]],"Not verified","n",{"b":"9713"}],
+  ["w-detection-instruments-corporation","Detection Instruments Corporation",[["IA","",95]],"Not verified","n",{"b":"1229"}],
+  ["w-diamond-fiberglass","Diamond Fiberglass",[["OC","",95]],"Not verified","n",{"b":"4034"}],
+  ["w-dicetm-by-meunier-technologies","DICE™ by Meunier Technologies",[["OD","",95]],"Not verified","n",{"b":"3639"}],
+  ["w-discflo-pumps","Discflo Pumps",[["PB","",95]],"Not verified","n",{"b":"5723"}],
+  ["w-diversified-plastics","Diversified Plastics",[["OC","",95]],"Not verified","n",{"b":"7913"}],
+  ["w-dodge-industrial-inc","Dodge Industrial, Inc.",[["MD","",95]],"Not verified","n",{"b":"129"}],
+  ["w-dorstener-wire-tech-inc-porous-metal-filter-inc","Dorstener Wire Tech Inc. & Porous Metal Filter Inc",[["CL","",95]],"Not verified","n",{"b":"9523"}],
+  ["w-dresser-utility-solutions","Dresser Utility Solutions",[["OC","",95]],"Not verified","n",{"b":"8416"}],
+  ["w-dutchland-llc","Dutchland LLC",[["OC","",95]],"Not verified","n",{"b":"2065"}],
+  ["w-e-i-corp-div-of-mcnish-water","E&I Corp – Div. of McNish Water",[["EL","",95],["SC","",95]],"McNish Water (named in directory listing)","v",{"p":"mcnish","b":"5929"}],
+  ["w-eagle-microsystems-inc","Eagle Microsystems, Inc.",[["SC","",95]],"Not verified","n",{"b":"4546"}],
+  ["w-easytork","Easytork",[["VG","",95]],"Not verified","n",{"b":"9415"}],
+  ["w-ebaa-iron-inc","EBAA Iron Inc",[["OC","",95]],"Not verified","n",{"b":"7539"}],
+  ["w-ebara-hg","EBARA HG",[["PB","",95]],"Not verified","n",{"b":"3753"}],
+  ["w-ebara-pumps-americas-corporation","EBARA Pumps Americas Corporation",[["PB","",95]],"Not verified","n",{"b":"3753"}],
+  ["w-eco-oxygen-technologies-eco2","Eco Oxygen Technologies, ECO2",[["AE","",95]],"Not verified","n",{"b":"2135"}],
+  ["w-ecoremedy-llc","Ecoremedy, LLC",[["SH","",95]],"Not verified","n",{"b":"2465"}],
+  ["w-ecosorb-by-omi-industries","Ecosorb by OMI Industries",[["OD","",95]],"Not verified","n",{"b":"7127"}],
+  ["w-egger-turo-pumps-north-america","Egger Turo Pumps North America",[["PB","",95]],"Not verified","n",{"b":"2200"}],
+  ["w-ekowodrol-armatura-sp-z-o-o","EkoWodrol Armatura Sp. z .o.o.",[["VG","",95]],"Not verified","n",{"b":"1441"}],
+  ["w-electro-scan-inc-me-simpson-inc","Electro Scan Inc. / ME Simpson Inc",[["OC","",95]],"Not verified","n",{"b":"701"}],
+  ["w-electro-chemical-devices","Electro-Chemical Devices",[["IA","",95]],"Not verified","n",{"b":"1262"}],
+  ["w-electrolytic-technologies-systems-llc","Electrolytic Technologies Systems LLC",[["DS","",95]],"Not verified","n",{"b":"3035"}],
+  ["w-ellicott-dredge-enterprises","Ellicott Dredge Enterprises",[["SH","",95]],"Not verified","n",{"b":"8130"}],
+  ["w-enduro-composites-inc","Enduro Composites, Inc.",[["OC","",95]],"Not verified","n",{"b":"2735"}],
+  ["w-enertork-ltd","ENERTORK LTD",[["VG","",95]],"Not verified","n",{"b":"4001"}],
+  ["w-entex-technologies-inc","Entex Technologies Inc",[["CL","",95]],"Not verified","n",{"b":"8423"}],
+  ["w-envirex-xylem","Envirex®, Xylem",[["CL","",95]],"Xylem (named in directory listing)","v",{"p":"xylem","b":"4528"}],
+  ["w-envirobot-gmbh-co-kg","Envirobot GmbH & Co. KG",[["OC","",95]],"Not verified","n",{"b":"4602"}],
+  ["w-environment-one-corporation","Environment One Corporation",[["PB","",95],["OC","",95]],"Not verified","n",{"b":"2529"}],
+  ["w-envirosight","Envirosight",[["OC","",95]],"Not verified","n",{"b":"6723"}],
+  ["w-eosi-an-axius-water-company","EOSi, an Axius Water company",[["SG","",95],["CL","",95],["AE","",95]],"Axius Water, now part of Oldcastle, a CRH company (per directory listing)","v",{"p":"axius","b":"7425"}],
+  ["w-ets-uvtm-xylem","ETS-UV™, Xylem",[["DS","",95]],"Xylem (named in directory listing)","v",{"p":"xylem","b":"4528"}],
+  ["w-eurus-blower-inc","Eurus Blower Inc",[["PB","",95]],"Not verified","n",{"b":"1339"}],
+  ["w-f-q-pumps-inc","F & Q Pumps Inc.",[["PB","",95]],"Not verified","n",{"b":"1344"}],
+  ["w-faggiolati-pumps-spa","FAGGIOLATI PUMPS SPA",[["PB","",95]],"Not verified","n",{"b":"7619"}],
+  ["w-federal-screen-products","Federal Screen Products",[["SG","",95]],"Not verified","n",{"b":"3761"}],
+  ["w-fibox-enclosures","Fibox Enclosures",[["EL","",95]],"Not verified","n",{"b":"1552"}],
+  ["w-fibracast-ltd","Fibracast Ltd",[["MB","",95]],"Not verified","n",{"b":"2729"}],
+  ["w-fil-trek-corporation","Fil-Trek Corporation",[["CL","",95]],"Not verified","n",{"b":"8616"}],
+  ["w-filtedge-llc","FiltEdge LLC",[["CL","",95]],"Not verified","n",{"b":"9622"}],
+  ["w-five-star-filtration-llc","Five Star Filtration LLC",[["CL","",95]],"Not verified","n",{"b":"2945"}],
+  ["w-fkc-co-ltd","FKC Co., Ltd.",[["SH","",95]],"Not verified","n",{"b":"3752"}],
+  ["w-flender-corporation","Flender Corporation",[["MD","",95]],"Not verified","n",{"b":"1217"}],
+  ["w-flexiflow-gate","Flexiflow Gate",[["VG","",95]],"Not verified","n",{"b":"8516"}],
+  ["w-flomatic-valves","Flomatic Valves",[["VG","",95]],"Not verified","n",{"b":"3309"}],
+  ["w-flottweg-separation-technology-inc","Flottweg Separation Technology, Inc.",[["SH","",95]],"Not verified","n",{"b":"6639"}],
+  ["w-fluence-corporation","Fluence Corporation",[["CL","",95],["MB","",95]],"Not verified","n",{"b":"3745"}],
+  ["w-ford-meter-box-company","Ford Meter Box Company",[["OC","",95]],"Not verified","n",{"b":"2007"}],
+  ["w-formadrain","FORMADRAIN",[["OC","",95]],"Not verified","n",{"b":"8518"}],
+  ["w-fpz-inc","FPZ, Inc.",[["PB","",95]],"Not verified","n",{"b":"3262"}],
+  ["w-franklin-electric","Franklin Electric",[["PB","",95],["MD","",95]],"Not verified","n",{"b":"8139"}],
+  ["w-franklin-miller-inc","Franklin Miller Inc",[["SG","",95]],"Not verified","n",{"b":"2206"}],
+  ["w-frc-systems-a-sulzer-brand","FRC Systems, A Sulzer Brand",[["PB","",95],["CL","",95],["AE","",95]],"Sulzer (named in directory listing)","v",{"p":"sulzer","b":"1613"}],
+  ["w-future-pipe-industries","Future Pipe Industries",[["OC","",95]],"Not verified","n",{"b":"8919"}],
+  ["w-ga-industries-georg-fischer","GA Industries (Georg Fischer)",[["VG","",95]],"Not verified","n",{"b":"1745"}],
+  ["w-gastec-international-corporation-gic","Gastec International Corporation (GIC)",[["IA","",95]],"Not verified","n",{"b":"9413"}],
+  ["w-gea-group","GEA Group",[["SH","",95]],"Not verified","n",{"b":"1517"}],
+  ["w-geotech-environmental-equipment","Geotech Environmental Equipment",[["IA","",95]],"Not verified","n",{"b":"4443"}],
+  ["w-gkd-usa-inc","GKD-USA Inc.",[["SG","",95]],"Not verified","n",{"b":"2111"}],
+  ["w-glasco-uv","Glasco UV",[["DS","",95]],"Not verified","n",{"b":"4256"}],
+  ["w-glass-steel-inc","Glass-Steel®, Inc.",[["OC","",95]],"Not verified","n",{"b":"962"}],
+  ["w-godwin-xylem","Godwin, Xylem",[["PB","Submersible wastewater pumps and mixers; bypass pumps; BABA-compliant Flygt line",0]],"Xylem (named in directory listing)","v",{"p":"xylem","b":"4528"}],
+  ["w-goulds-water-technology-xylem","Goulds Water Technology, Xylem",[["PB","",95]],"Xylem (named in directory listing)","v",{"p":"xylem","b":"4528"}],
+  ["w-greasezilla","Greasezilla",[["OC","",95]],"Not verified","n",{"b":"2253"}],
+  ["w-griffco-valve-inc","Griffco Valve Inc",[["VG","",95]],"Not verified","n",{"b":"4056"}],
+  ["w-gross-wen-technologies","Gross-Wen Technologies",[["CL","",95]],"Not verified","n",{"b":"554"}],
+  ["w-groth-biogas-a-division-of-energenecs","Groth Biogas, a division of Energenecs",[["DG","",95]],"Energenecs (named in directory listing)","v",{"p":"energenecs","b":"8515"}],
+  ["w-gutermann-inc","Gutermann Inc",[["OC","",95]],"Not verified","n",{"b":"706"}],
+  ["w-h-o-trerice-company","H.O. Trerice Company",[["IA","",95]],"Not verified","n",{"b":"3154"}],
+  ["w-h2o-innovation-inc","H2O Innovation Inc",[["CL","",95],["MB","",95]],"Not verified","n",{"b":"8323"}],
+  ["w-halliday-products-inc","Halliday Products Inc",[["OC","",95]],"Not verified","n",{"b":"7329"}],
+  ["w-halogen-systems-inc","Halogen Systems, Inc.",[["DS","",95]],"Not verified","n",{"b":"1207"}],
+  ["w-halogen-valve-systems-inc","Halogen Valve Systems, Inc.",[["VG","",95]],"Not verified","n",{"b":"3316"}],
+  ["w-hamilton-company","Hamilton Company",[["IA","",95]],"Not verified","n",{"b":"1007"}],
+  ["w-hangzhou-juntai-plastic-products-co-ltd","Hangzhou Juntai Plastic Products Co., Ltd.",[["OC","",95]],"Not verified","n",{"b":"8220"}],
+  ["w-hapman","Hapman",[["SH","",95]],"Not verified","n",{"b":"8149"}],
+  ["w-harmsco-filtration-products","Harmsco Filtration Products",[["CL","",95]],"Not verified","n",{"b":"435"}],
+  ["w-hartzell-air-movement","Hartzell Air Movement",[["OD","",95]],"Not verified","n",{"b":"8414"}],
+  ["w-hayward-flow-control","Hayward Flow Control",[["VG","",95]],"Not verified","n",{"b":"2013"}],
+  ["w-headworks-intl-inc","Headworks Intl. Inc.",[["SG","",95],["CL","",95]],"Not verified","n",{"b":"2245"}],
+  ["w-hellan-strainer-company","Hellan Strainer Company",[["SG","",95]],"Not verified","n",{"b":"8830"}],
+  ["w-hendrick-screen","Hendrick Screen",[["SG","",95]],"Not verified","n",{"b":"3005"}],
+  ["w-hidrostal-north-america","Hidrostal North America",[["PB","",95]],"Not verified","n",{"b":"7549"}],
+  ["w-hobas-pipe-usa","Hobas Pipe USA",[["OC","",95]],"Not verified","n",{"b":"1729"}],
+  ["w-hoffman-lamson-ssi-aeration-inc","Hoffman & Lamson/SSI Aeration, Inc.",[["AE","Diffusers and aeration systems",28]],"Not verified","n",{"b":"319"}],
+  ["w-holland-pump","HOLLAND PUMP",[["PB","",95]],"Not verified","n",{"b":"8727"}],
+  ["w-homa-pump-technology","Homa Pump Technology",[["PB","",95]],"Not verified","n",{"b":"929"}],
+  ["w-horiba","HORIBA",[["IA","",95]],"Not verified","n",{"b":"7823"}],
+  ["w-horner-automation-solutions-group","Horner Automation & Solutions Group",[["SC","",95]],"Not verified","n",{"b":"1406"}],
+  ["w-houston-polytank","Houston PolyTank",[["OC","",95]],"Not verified","n",{"b":"Not in 2026 list","b5":"5323"}],
+  ["w-hrs-heat-exchangers","HRS Heat Exchangers",[["DG","",95],["SH","",95]],"Not verified","n",{"b":"Not in 2026 list","b5":"4238"}],
+  ["w-hungerford-terry-inc","Hungerford & Terry, Inc.",[["CL","",95]],"Not verified","n",{"b":"4421"}],
+  ["w-hydra-numatic-sales-co","Hydra-Numatic Sales Co.",[["VG","",95]],"Not verified","n",{"b":"8124"}],
+  ["w-hydro-instruments","Hydro Instruments",[["IA","",95]],"Not verified","n",{"b":"4038"}],
+  ["w-hydro-radar-llc","Hydro Radar, LLC",[["IA","",95]],"Not verified","n",{"b":"1006"}],
+  ["w-hydro-dyne-engineering","Hydro-Dyne Engineering",[["SG","Screens, screenings handling and grit removal equipment",98]],"Not verified","n",{"b":"2511","b5":"7822"}],
+  ["w-impellr-pumps","Impellr Pumps",[["PB","",95]],"Not verified","n",{"b":"8129"}],
+  ["w-inctrl-solutions","inCTRL Solutions",[["SC","",95]],"Not verified","n",{"b":"1111","b5":"7717"}],
+  ["w-induron-coatings-inc","Induron Coatings Inc.",[["OC","",95]],"Not verified","n",{"b":"2234","b5":"1040"}],
+  ["w-industrial-flow-solutions","Industrial Flow Solutions",[["PB","Wastewater pumps and controls (submersible and direct in-line)",99]],"Not verified","n",{"b":"7939","b5":"2281"}],
+  ["w-industrial-test-systems-inc","Industrial Test Systems, Inc",[["IA","",95]],"Not verified","n",{"b":"9812"}],
+  ["w-infiltrator-water-technologies-llc","Infiltrator Water Technologies, LLC",[["OC","",95]],"Not verified","n",{"b":"1539","b5":"3213"}],
+  ["w-infiltrator-water-technologies-orenco-systems","Infiltrator Water Technologies/Orenco Systems",[["OC","",95]],"Not verified","n",{"b":"1539","b5":"3213"}],
+  ["w-infinitii-ai","Infinitii AI",[["SC","",95]],"Not verified","n",{"b":"3310","b5":"2442"}],
+  ["w-infosense-inc","InfoSense Inc",[["OC","",95]],"Not verified","n",{"b":"818","b5":"1140"}],
+  ["w-infra-pipes","Infra Pipes",[["OC","",95]],"Not verified","n",{"b":"7452"}],
+  ["w-ingeteam","INGETEAM",[["MD","",95],["EL","",95]],"Not verified","n",{"b":"429","b5":"3652"}],
+  ["w-ingu","INGU",[["OC","",95]],"Not verified","n",{"b":"1302","b5":"7912 (NEW)"}],
+  ["w-inland-tarp-liner","Inland Tarp & Liner",[["OC","",95]],"Not verified","n",{"b":"9513"}],
+  ["w-innomotics","Innomotics",[["MD","",95]],"Not verified","n",{"b":"8318","b5":"7754"}],
+  ["w-innovatreat","Innovatreat",[["MB","miniMBR decentralized MBR systems (tubular ultrafiltration membrane)",100]],"Not verified","n",{"b":"6748","b5":"7031"}],
+  ["w-inpipe-energy","InPipe Energy",[["OC","In-conduit energy recovery and pressure management (HydroXS)",101]],"Not verified","n",{"b":"2960","b5":"2274"}],
+  ["w-instauv","InstaUV",[["DS","",95]],"Not verified","n",{"b":"Not in 2026 list","b5":"4768"}],
+  ["w-intake-screens-inc","Intake Screens, Inc.",[["SG","",95]],"Not verified","n",{"b":"7649","b5":"2977"}],
+  ["w-integrity-municipal-systems-a-cleanwater1-company","Integrity Municipal Systems, A Cleanwater1 Company",[["SH","",84],["OD","",84],["DS","",84]],"Cleanwater1, which Veralto closed Oct 5, 2026 (per directory listing and deal news)","v",{"p":"veralto","b":"3606","b5":"1067"}],
+  ["w-invent-environmental-technologies-inc","INVENT Environmental Technologies, Inc.",[["AE","Mixing and aeration systems (HYPERCLASSIC mixer-aerator)",102]],"Not verified","n",{"b":"743","b5":"4431"}],
+  ["w-ipex-by-aliaxis","IPEX by Aliaxis",[["OC","",95]],"Not verified","n",{"b":"6647","b5":"5279"}],
+  ["w-ironclad-powered-by-mersino","IRONCLAD Powered by Mersino",[["PB","Submersible and trash pumps; bypass and liquid-transfer fleet",103]],"Not verified","n",{"b":"1553","b5":"138"}],
+  ["w-ishigaki-usa-ltd","Ishigaki USA Ltd",[["SH","",95]],"Not verified","n",{"b":"8429","b5":"2653"}],
+  ["w-itt-engineered-valves","ITT Engineered Valves",[["VG","",95]],"ITT Inc. (named in directory listing)","v",{"p":"itt","b":"4541","b5":"6444"}],
+  ["w-itt-goulds-pumps","ITT Goulds Pumps",[["PB","",95]],"ITT Inc. (named in directory listing)","v",{"p":"itt","b":"4541","b5":"1870"}],
+  ["w-itt-inc","ITT Inc.",[["PB","",95],["CL","",95],["VG","",95]],"ITT Inc. (named in directory listing)","v",{"p":"itt","b":"4541"}],
+  ["w-itt-mixing-solutions","ITT Mixing Solutions",[["CL","",95]],"ITT Inc. (named in directory listing)","v",{"p":"itt","b":"9729"}],
+  ["w-iwaki-america-walchem","Iwaki America - Walchem",[["PB","",95],["DS","",95]],"Not verified","n",{"b":"3701","b5":"4656"}],
+  ["w-j-s-valve-inc","J & S Valve, Inc.",[["VG","",95]],"Not verified","n",{"b":"1953","b5":"3602"}],
+  ["w-jcm-industries-inc","JCM Industries Inc.",[["OC","",95]],"Not verified","n",{"b":"3144","b5":"booth n/a in text"}],
+  ["w-jdv-equipment-corp","JDV Equipment Corp.",[["CL","Belt conveyors, RAM compactor and solids handling; nozzle-mix / turbomixer",104],["SH","Belt conveyors, RAM compactor and solids handling; nozzle-mix / turbomixer",104]],"Not verified","n",{"b":"3601","b5":"booth n/a in text"}],
+  ["w-jenbacher","JENBACHER",[["DG","",95],["EL","",95]],"Not verified","n",{"b":"8818","b5":"5271"}],
+  ["w-jireh-sewer-inspection-robotics","JIREH - SEWER INSPECTION ROBOTICS",[["OC","",95]],"Not verified","n",{"b":"1219","b5":"booth n/a in text"}],
+  ["w-johnston-pumps","Johnston Pumps",[["PB","",95]],"Not verified","n",{"b":"1613","b5":"booth n/a in text"}],
+  ["w-jumo-process-control","JUMO Process Control",[["IA","",95]],"Not verified","n",{"b":"1301","b5":"booth n/a in text"}],
+  ["w-kasco","Kasco",[["AE","",95]],"Not verified","n",{"b":"1158","b5":"booth n/a in text"}],
+  ["w-keen-pump-company","Keen Pump Company",[["PB","",105]],"Kinetiflo Group (joined Sep 17, 2026)","v",{"p":"w-kinetiflo-group","b":"9613"}],
+  ["w-keller-pressure-inc","KELLER Pressure Inc",[["IA","",95]],"Not verified","n",{"b":"702","b5":"booth n/a in text"}],
+  ["w-kenco-plastics-company-inc","Kenco Plastics Company Inc",[["OC","",95]],"Not verified","n",{"b":"4540","b5":"booth n/a in text"}],
+  ["w-kentec-composites","Kentec Composites",[["OC","",95]],"Not verified","n",{"b":"2606"}],
+  ["w-kerry-actuator","Kerry Actuator",[["VG","",95]],"Not verified","n",{"b":"652","b5":"booth n/a in text"}],
+  ["w-kinetiflo-group","Kinetiflo Group",[["PB","Pump group; Keen Pump joined as third division Sep 17, 2026",105]],"Not verified","n",{"b":"1657","b5":"booth n/a in text"}],
+  ["w-kinetrol-usa","Kinetrol USA",[["VG","",95]],"Not verified","n",{"b":"Not in 2026 list","b5":"booth n/a in text"}],
+  ["w-kla-systems-inc","KLa Systems, Inc.",[["AE","",95]],"Not verified","n",{"b":"335"}],
+  ["w-komax-systems-inc","Komax Systems Inc",[["CL","",95]],"Not verified","n",{"b":"3629","b5":"booth n/a in text"}],
+  ["w-komline-aquashield","Komline - AquaShield",[["CL","",95],["SH","",95]],"Not verified","n",{"b":"6139","b5":"booth n/a in text"}],
+  ["w-komline-vulcan","Komline - Vulcan",[["CL","",95],["SH","",95]],"Not verified","n",{"b":"6139"}],
+  ["w-komline-aerator-solutions","Komline Aerator Solutions",[["CL","",95],["SH","",95]],"Not verified","n",{"b":"6139","b5":"booth n/a in text"}],
+  ["w-komline-harn","Komline-Harn",[["CL","",95]],"Not verified","n",{"b":"6139","b5":"booth n/a in text"}],
+  ["w-komline-heron","Komline-Heron",[["CL","",95]],"Not verified","n",{"b":"6139"}],
+  ["w-komline-sanderson","Komline-Sanderson",[["CL","",95],["SH","",95]],"Not verified","n",{"b":"6139","b5":"booth n/a in text"}],
+  ["w-komline-wyssmont","Komline-Wyssmont",[["SH","",95]],"Not verified","n",{"b":"Not in 2026 list","b5":"booth n/a in text"}],
+  ["w-konica-minolta-gas-monitoring","Konica Minolta Gas Monitoring",[["IA","",95]],"Not verified","n",{"b":"9931","b5":"booth n/a in text"}],
+  ["w-kovalus-separation-solutions","Kovalus Separation Solutions",[["MB","",95]],"Not verified","n",{"b":"1837"}],
+  ["w-kraft-power-corporation","Kraft Power Corporation",[["EL","",95]],"Not verified","n",{"b":"3943"}],
+  ["w-krah-usa","Krah USA",[["OC","",95]],"Not verified","n",{"b":"9026"}],
+  ["w-kusters-water-a-division-of-zima-corporation","Kusters Water, A Division of Zima Corporation",[["SH","",95]],"Not verified","n",{"b":"3407"}],
+  ["w-kytola-instruments-inc","Kytola Instruments, Inc.",[["IA","",95]],"Not verified","n",{"b":"9015"}],
+  ["w-landia-inc","Landia, Inc.",[["PB","",95],["CL","",95]],"Not verified","n",{"b":"7227"}],
+  ["w-lemna-environmental-technologies-inc","Lemna Environmental Technologies, Inc.",[["CL","",95]],"Not verified","n",{"b":"6847"}],
+  ["w-leo-pump-inc","Leo Pump, Inc",[["PB","",95]],"Not verified","n",{"b":"6655"}],
+  ["w-leopold-xylem","Leopold, Xylem",[["CL","",95]],"Xylem (named in directory listing)","v",{"p":"xylem","b":"4528"}],
+  ["w-liberty-pumps-liberty-engineered-products","Liberty Pumps - Liberty Engineered Products",[["PB","",95]],"Not verified","n",{"b":"4467"}],
+  ["w-lightnin","Lightnin",[["CL","",95]],"Not verified","n",{"b":"4541"}],
+  ["w-lipp-america-tank-systems-llc","LIPP America Tank Systems, LLC",[["OC","",95]],"Not verified","n",{"b":"6457"}],
+  ["w-liquiflo","Liquiflo",[["PB","",95]],"Not verified","n",{"b":"3154"}],
+  ["w-lobepro-rotary-pumps","LobePro Rotary Pumps",[["PB","",95]],"Not verified","n",{"b":"2210"}],
+  ["w-logiball-inc","Logiball Inc.",[["VG","",95]],"Not verified","n",{"b":"3120"}],
+  ["w-lovibond","Lovibond",[["IA","",95]],"Not verified","n",{"b":"6351"}],
+  ["w-lsm-pumps-usa-inc","LSM Pumps USA Inc",[["PB","",95]],"Not verified","n",{"b":"4609"}],
+  ["w-luminultra","Luminultra",[["IA","",95]],"Not verified","n",{"b":"7845"}],
+  ["w-lutz-jesco-america-corp","Lutz Jesco America Corp.",[["PB","",95],["DS","",95]],"Not verified","n",{"b":"817"}],
+  ["w-lx-pumps-north-america-inc","LX PUMPS NORTH AMERICA INC.",[["PB","",95]],"Not verified","n",{"b":"8712"}],
+  ["w-lyco-manufacturing-inc","Lyco Manufacturing Inc.",[["SG","",95]],"Not verified","n",{"b":"7553"}],
+  ["w-lystek","Lystek",[["SH","",95]],"Not verified","n",{"b":"7122"}],
+  ["w-m-w-pump","M&W PUMP",[["PB","",95]],"Not verified","n",{"b":"7725"}],
+  ["w-macurco-a-dwyeromega-brand-tec-sales","Macurco, a DwyerOmega brand / TEC Sales",[["IA","",95]],"DwyerOmega (named in directory listing)","v",{"p":"dwyeromega","b":"9213"}],
+  ["w-manholemetrics","ManholeMetrics",[["OC","",95]],"Not verified","n",{"b":"252"}],
+  ["w-mann-hummel-water-fluid-solutions-inc","MANN+HUMMEL Water & Fluid Solutions, Inc.",[["CL","",95],["MB","",95]],"Not verified","n",{"b":"4473"}],
+  ["w-mantech","MANTECH",[["IA","",95]],"Not verified","n",{"b":"9612"}],
+  ["w-mazzei-injector-company-llc","Mazzei Injector Company, LLC",[["AE","",95]],"Not verified","n",{"b":"4441"}],
+  ["w-mccrometer-inc","McCrometer, Inc.",[["IA","",95]],"Not verified","n",{"b":"3718"}],
+  ["w-mcwane-plant-industrial","McWane Plant & Industrial",[["OC","",95]],"Not verified","n",{"b":"4329"}],
+  ["w-meltric","MELTRIC",[["EL","",95]],"Not verified","n",{"b":"9828"}],
+  ["w-membrane-solutions","MEMBRANE SOLUTIONS",[["MB","",95]],"Not verified","n",{"b":"9422"}],
+  ["w-membrion-inc","Membrion, Inc.",[["MB","",95]],"Not verified","n",{"b":"556"}],
+  ["w-mercer-rubber-company","Mercer Rubber Company",[["OC","",95]],"Not verified","n",{"b":"6446"}],
+  ["w-metal-coatings-corp","Metal Coatings Corp.",[["OC","",95]],"Not verified","n",{"b":"8824"}],
+  ["w-micronics-clamp-on-flow-meters","Micronics Clamp on Flow Meters",[["IA","",95]],"Not verified","n",{"b":"1265"}],
+  ["w-midwest-hose-specialty-inc","Midwest Hose & Specialty, Inc",[["OC","",95]],"Not verified","n",{"b":"8125"}],
+  ["w-minicam-group","Minicam Group",[["OC","",95]],"Not verified","n",{"b":"853"}],
+  ["w-mission-communications","Mission Communications",[["SC","",95]],"Not verified","n",{"b":"8624"}],
+  ["w-mixel-and-hydroair","MIXEL and HYDROAIR",[["CL","",95],["AE","",95]],"Not verified","n",{"b":"8055"}],
+  ["w-mixtec-north-america","Mixtec North America",[["CL","",95]],"Not verified","n",{"b":"7623"}],
+  ["w-mixunix-inc","MixUniX Inc.",[["CL","",95]],"Not verified","n",{"b":"7613"}],
+  ["w-mlm-conveying-systems-inc","MLM Conveying Systems, Inc.",[["SH","",95]],"Not verified","n",{"b":"1610"}],
+  ["w-mobiltex-flopath-cortalk","MOBILTEX || FloPath | CorTalk",[["SC","",95]],"Not verified","n",{"b":"7944"}],
+  ["w-mody-pumps-inc","Mody Pumps Inc.",[["PB","",95]],"Not verified","n",{"b":"7819"}],
+  ["w-mokveld-valves","Mokveld Valves",[["VG","",95]],"Not verified","n",{"b":"2012"}],
+  ["w-moleaer","Moleaer",[["AE","",95]],"Not verified","n",{"b":"9129"}],
+  ["w-molecor-usa","Molecor USA",[["OC","",95]],"Not verified","n",{"b":"9917"}],
+  ["w-monroe-environmental-corp","Monroe Environmental Corp",[["OD","",95]],"Not verified","n",{"b":"3053"}],
+  ["w-mott-corporation-clean-water","Mott Corporation - Clean Water",[["CL","",95]],"Not verified","n",{"b":"6723"}],
+  ["w-mth-pumps","MTH Pumps",[["PB","",95]],"Not verified","n",{"b":"3917"}],
+  ["w-mwi-pumps","MWI Pumps",[["PB","",95]],"Not verified","n",{"b":"345"}],
+  ["w-m-mbr-systems-llc","M|MBR Systems, LLC",[["MB","",95]],"Not verified","n",{"b":"335"}],
+  ["w-napier-reid-an-axius-water-company","Napier-Reid, an Axius Water company",[["SG","",95],["CL","",95],["AE","",95]],"Axius Water, now part of Oldcastle, a CRH company (per directory listing)","v",{"p":"axius","b":"7425"}],
+  ["w-national-liner-llc","National Liner LLC",[["OC","",95]],"Not verified","n",{"b":"3116"}],
+  ["w-national-pump-company","National Pump Company",[["PB","",95]],"Not verified","n",{"b":"3129"}],
+  ["w-nedap","Nedap",[["DS","UV lamp power supplies and controls (UV business sale to Trojan signed Nov 23, 2026)",49]],"Not verified","n",{"b":"4313"}],
+  ["w-netzsch-pumps-usa","NETZSCH Pumps USA",[["PB","",95],["SH","",95]],"Not verified","n",{"b":"3329"}],
+  ["w-neutratek-odour-solutions-lp","NeutraTek Odour Solutions LP",[["OD","",95]],"Not verified","n",{"b":"2161"}],
+  ["w-nexom-an-axius-water-company","Nexom, an Axius Water company",[["SG","",95],["CL","",95],["AE","",95]],"Axius Water, now part of Oldcastle, a CRH company (per directory listing)","v",{"p":"axius","b":"7425"}],
+  ["w-next-turbo-americas-llc","Next Turbo Americas, LLC",[["PB","",95]],"Not verified","n",{"b":"1463"}],
+  ["w-nijhuis-saur-industries-inc","Nijhuis Saur Industries, Inc.",[["CL","",95]],"Not verified","n",{"b":"2853"}],
+  ["w-nivus-north-america","Nivus North America",[["IA","",95]],"Not verified","n",{"b":"9815"}],
+  ["w-nordic-water","Nordic Water",[["CL","",95]],"Not verified","n",{"b":"1613"}],
+  ["w-nov-fluid-motion-solutions-fiber-glass-systems","NOV Fluid Motion Solutions & Fiber Glass Systems",[["OC","",95]],"Not verified","n",{"b":"5729"}],
+  ["w-novinfra-inc","Novinfra inc.",[["OC","",95]],"Not verified","n",{"b":"961"}],
+  ["w-nuvonic-inc","Nuvonic, Inc.",[["DS","",95]],"Not verified","n",{"b":"6947"}],
+  ["w-oldcastle-infrastructure","Oldcastle Infrastructure",[["OC","",95]],"Oldcastle, a CRH company (per directory listing for Axius Water)","v",{"p":"axius","b":"5938"}],
+  ["w-omal-usa-corp","OMAL USA CORP",[["VG","",95]],"Not verified","n",{"b":"1438"}],
+  ["w-onyx-valve-company","Onyx Valve Company",[["VG","",95]],"Not verified","n",{"b":"2901"}],
+  ["w-orbinox","Orbinox",[["VG","",95]],"Not verified","n",{"b":"4141"}],
+  ["w-organo","ORGANO",[["CL","",95]],"Not verified","n",{"b":"133"}],
+  ["w-orival-water-filters","Orival Water Filters",[["CL","",95]],"Not verified","n",{"b":"6357"}],
+  ["w-oxymat-a-s","Oxymat A/S",[["AE","",95]],"Not verified","n",{"b":"4609"}],
+  ["w-palintest","Palintest",[["IA","",95]],"Not verified","n",{"b":"6947"}],
+  ["w-paques-environmental-technologies-inc","Paques Environmental Technologies, Inc.",[["DG","",95],["OD","",95]],"Not verified","n",{"b":"3158"}],
+  ["w-parkson-corporation","Parkson Corporation",[["SG","",95],["CL","",95]],"Not verified","n",{"b":"6051"}],
+  ["w-paso-robles-tank-inc","Paso Robles Tank, Inc.",[["OC","",95]],"Not verified","n",{"b":"911"}],
+  ["w-patterson-pump-company","Patterson Pump Company",[["PB","",95]],"Not verified","n",{"b":"3129"}],
+  ["w-peabody-engineering-llc","Peabody Engineering, LLC",[["OD","",95]],"Not verified","n",{"b":"659"}],
+  ["w-peerless-pump-company-indianapolis-in","Peerless Pump Company - Indianapolis, IN",[["PB","",95]],"Not verified","n",{"b":"219"}],
+  ["w-pentair-fairbanks-nijhuis-hydromatic-myers-hydra-stop","Pentair - Fairbanks Nijhuis, Hydromatic, Myers, Hydra-Stop",[["PB","",95]],"Pentair (named in directory listing)","v",{"p":"pentair","b":"9223"}],
+  ["w-permastore-ltd","Permastore Ltd",[["OC","",95]],"Not verified","n",{"b":"1853"}],
+  ["w-philadelphia","Philadelphia",[["CL","",95]],"Not verified","n",{"b":"4541"}],
+  ["w-pieralisi","Pieralisi",[["SH","",95]],"Not verified","n",{"b":"1556"}],
+  ["w-pinnacle-ozone-solutions","Pinnacle Ozone Solutions",[["DS","",95]],"Not verified","n",{"b":"139"}],
+  ["w-pioneer-pump-a-franklin-electric-brand","Pioneer Pump, a Franklin Electric Brand",[["PB","",95],["MD","",95]],"Franklin Electric (named in directory listing)","v",{"p":"franklin","b":"8139"}],
+  ["w-plast-o-matic-valves-inc","Plast O Matic Valves Inc",[["VG","",95]],"Not verified","n",{"b":"3213"}],
+  ["w-plastec-ventilation","Plastec Ventilation",[["OD","",95]],"Not verified","n",{"b":"1163"}],
+  ["w-poly-processing-company","Poly Processing Company",[["OC","",95]],"Not verified","n",{"b":"3553"}],
+  ["w-ppg-protective-marine-coatings","PPG Protective & Marine Coatings",[["OC","",95]],"Not verified","n",{"b":"7023"}],
+  ["w-ppi-america","PPI America",[["OC","",95]],"Not verified","n",{"b":"8131"}],
+  ["w-preload","Preload",[["OC","",95]],"Not verified","n",{"b":"2153"}],
+  ["w-press-seal","Press-Seal",[["OC","",95]],"Not verified","n",{"b":"1052"}],
+  ["w-primary-flow-signal-inc","PRIMARY FLOW SIGNAL, INC.",[["IA","",95]],"Not verified","n",{"b":"4664"}],
+  ["w-primozone-production","Primozone Production",[["DS","",95]],"Not verified","n",{"b":"3138"}],
+  ["w-process-insights","Process Insights",[["IA","",95]],"Not verified","n",{"b":"4771"}],
+  ["w-proco-products-inc","Proco Products Inc",[["VG","",95]],"Not verified","n",{"b":"3728"}],
+  ["w-proflow-pumping-solutions","ProFlow Pumping Solutions",[["PB","",95]],"Not verified","n",{"b":"9423"}],
+  ["w-protectolite-composites-inc","Protectolite Composites Inc",[["OC","",95]],"Not verified","n",{"b":"2006"}],
+  ["w-proteus-instruments","Proteus Instruments",[["IA","",95]],"Not verified","n",{"b":"8812"}],
+  ["w-pulsafeeder-inc","Pulsafeeder, Inc.",[["PB","",95],["DS","",95]],"Not verified","n",{"b":"6723"}],
+  ["w-pulsar-measurement","Pulsar Measurement",[["IA","",95]],"Not verified","n",{"b":"4019"}],
+  ["w-pultrusion-technique-inc","Pultrusion technique Inc",[["OC","",95]],"Not verified","n",{"b":"8156"}],
+  ["w-pumpcon-an-electric-pump-company","Pumpcon, An Electric Pump Company",[["PB","",95]],"Not verified","n",{"b":"3460"}],
+  ["w-pure-technologies-xylem","Pure Technologies, Xylem",[["OC","",95]],"Xylem (named in directory listing)","v",{"p":"xylem","b":"4528"}],
+  ["w-pureair-filtration-a-cleanwater1-company","PureAir Filtration, A Cleanwater1 Company",[["SH","",84],["OD","",84],["DS","",84]],"Cleanwater1, which Veralto closed Oct 5, 2026 (per directory listing and deal news)","v",{"p":"veralto","b":"3606"}],
+  ["w-pureflow-filtration-ozone-divisions","Pureflow Filtration & Ozone Divisions",[["DS","",95]],"Not verified","n",{"b":"3261"}],
+  ["w-purity-pump-co-ltd","Purity Pump Co., Ltd.",[["PB","",95]],"Not verified","n",{"b":"3041"}],
+  ["w-pyxis-lab-inc","Pyxis Lab, Inc.",[["IA","",95]],"Not verified","n",{"b":"1304"}],
+  ["w-q-vac-priming-systems","Q-VAC Priming Systems",[["PB","",95]],"Not verified","n",{"b":"3152"}],
+  ["w-rapicure-solutions","Rapicure Solutions",[["OC","",95]],"Not verified","n",{"b":"453"}],
+  ["w-rebuild-it-a-sentry-equipment-company","Rebuild-it, a Sentry Equipment Company",[["IA","",95]],"Not verified","n",{"b":"2201"}],
+  ["w-redzone-robotics-inc","RedZone Robotics, Inc",[["OC","",95]],"Not verified","n",{"b":"3645"}],
+  ["w-renold-inc","Renold, Inc.",[["MD","",95]],"Not verified","n",{"b":"9919"}],
+  ["w-rexa-inc","REXA, Inc.",[["VG","",95]],"Not verified","n",{"b":"3009"}],
+  ["w-robar-industries-ltd","Robar Industries Ltd.",[["VG","",95]],"Not verified","n",{"b":"7647"}],
+  ["w-romac-industries","Romac Industries",[["OC","",95]],"Not verified","n",{"b":"2101"}],
+  ["w-rosedale-products-inc","Rosedale Products, Inc.",[["CL","",95]],"Not verified","n",{"b":"3163"}],
+  ["w-ross-valve-mfg-co-inc","Ross Valve Mfg Co Inc",[["VG","",95]],"Not verified","n",{"b":"8229"}],
+  ["w-rossi-north-america","Rossi North America",[["MD","",95]],"Not verified","n",{"b":"8522"}],
+  ["w-rotech-pumps-usa-inc","Rotech Pumps USA Inc",[["PB","",95]],"Not verified","n",{"b":"7813"}],
+  ["w-roto-pumps","Roto Pumps",[["PB","",95]],"Not verified","n",{"b":"2435"}],
+  ["w-rugged-telemetry","Rugged Telemetry",[["SC","",95]],"Not verified","n",{"b":"1115"}],
+  ["w-ruhrpumpen","Ruhrpumpen",[["PB","",95]],"Not verified","n",{"b":"656"}],
+  ["w-rw-gate-company","RW Gate Company",[["VG","",95]],"Not verified","n",{"b":"8229"}],
+  ["w-s-n-airoflo-an-axius-water-company","S&N Airoflo, an Axius Water company",[["SG","",95],["CL","",95],["AE","",95]],"Axius Water, now part of Oldcastle, a CRH company (per directory listing)","v",{"p":"axius","b":"7425"}],
+  ["w-saertex-multicom","SAERTEX multiCom",[["OC","",95]],"Not verified","n",{"b":"7216"}],
+  ["w-saf-t-flo-chemical-injection","Saf-T-Flo Chemical Injection",[["DS","",95]],"Not verified","n",{"b":"4052"}],
+  ["w-samuel-pressure-vessel-group","Samuel Pressure Vessel Group",[["OC","",95]],"Not verified","n",{"b":"9928"}],
+  ["w-sauereisen-inc","Sauereisen, Inc",[["OC","",95]],"Not verified","n",{"b":"3019"}],
+  ["w-seametrics","Seametrics",[["IA","",95]],"Not verified","n",{"b":"3108"}],
+  ["w-sempa-pompa","SEMPA POMPA",[["PB","",95]],"Not verified","n",{"b":"1807"}],
+  ["w-senix-by-bst","Senix by BST",[["IA","",95]],"Not verified","n",{"b":"9914"}],
+  ["w-sensaphone","SENSAPHONE",[["SC","",95]],"Not verified","n",{"b":"6347"}],
+  ["w-sensorex-inc","Sensorex Inc.",[["IA","",95]],"Not verified","n",{"b":"6947"}],
+  ["w-sentry","SENTRY",[["IA","",95]],"Not verified","n",{"b":"2463"}],
+  ["w-serpentix-conveyor-corporation-jaeger-aeration","Serpentix Conveyor Corporation / Jaeger Aeration",[["AE","",95],["SH","",95]],"Not verified","n",{"b":"6039"}],
+  ["w-settleomatic-automated-settleability-analyzer-for-cas-and-mb","SettleOmatic : Automated Settleability Analyzer for CAS and MBR, in-situ 24/7",[["IA","",95]],"Not verified","n",{"b":"258"}],
+  ["w-sewer-sentry-sales-marketing","Sewer Sentry Sales & Marketing",[["IA","",95]],"Not verified","n",{"b":"2857"}],
+  ["w-sewerin-hermann-sewerin-gmbh","SEWERIN (Hermann Sewerin GmbH)",[["OC","",95]],"Not verified","n",{"b":"9821"}],
+  ["w-sewpercoat-by-imerys","SewperCoat by Imerys",[["OC","",95]],"Not verified","n",{"b":"3001"}],
+  ["w-shand-jurs-biogas-a-cognesense-company","Shand & Jurs Biogas, a Cognesense Company",[["DG","",95]],"Cognesense (named in directory listing)","v",{"p":"cognesense","b":"837"}],
+  ["w-shandong-huadong-blower-co-ltd","Shandong Huadong Blower Co., Ltd.",[["PB","",95]],"Not verified","n",{"b":"1859"}],
+  ["w-shanghai-sinap-membrane-tech-co-ltd","Shanghai SINAP Membrane Tech Co., Ltd.",[["MB","",95]],"Not verified","n",{"b":"9013"}],
+  ["w-shanghai-zhongying-valve-fitting-co-ltd","Shanghai Zhongying Valve Fitting Co., Ltd.",[["VG","",95]],"Not verified","n",{"b":"7422"}],
+  ["w-shanley-pump-and-equipment-inc","Shanley Pump and Equipment Inc",[["PB","",95]],"Not verified","n",{"b":"8627"}],
+  ["w-sherwin-williams","Sherwin-Williams",[["OC","",95]],"Not verified","n",{"b":"707"}],
+  ["w-shinmaywa-america-ltd","ShinMaywa (America), Ltd.",[["PB","",95]],"Not verified","n",{"b":"6251"}],
+  ["w-sierra-instruments","Sierra Instruments",[["IA","",95]],"Not verified","n",{"b":"1106"}],
+  ["w-sigmadaf-usa","SigmaDAF USA",[["CL","",95]],"Not verified","n",{"b":"2600"}],
+  ["w-signalfire-wireless-telemetry","SignalFire Wireless Telemetry",[["SC","",95]],"Not verified","n",{"b":"9920"}],
+  ["w-simpliscada","SimpliScada",[["SC","",95]],"Not verified","n",{"b":"8715"}],
+  ["w-sje-inc","SJE, Inc.",[["PB","",95],["SC","",95]],"Not verified","n",{"b":"6713"}],
+  ["w-skywave-antennas-inc","Skywave Antennas, Inc.",[["SC","",95]],"Not verified","n",{"b":"909"}],
+  ["w-sludgedryingsystems-gmbh-co-kg","SludgeDryingSystems GmbH & Co. KG",[["SH","",95]],"Not verified","n",{"b":"4602"}],
+  ["w-smith-blair-xylem","Smith-Blair, Xylem",[["OC","",95]],"Xylem (named in directory listing)","v",{"p":"xylem","b":"4528"}],
+  ["w-solinst-canada-ltd","Solinst Canada Ltd.",[["IA","",95]],"Not verified","n",{"b":"9312"}],
+  ["w-spartan-fire-hydrants","Spartan Fire Hydrants",[["OC","",95]],"Not verified","n",{"b":"8648"}],
+  ["w-spears-manufacturing-company","Spears Manufacturing Company",[["OC","",95]],"Not verified","n",{"b":"3631"}],
+  ["w-spectrashield-liner-systems","Spectrashield Liner Systems",[["OC","",95]],"Not verified","n",{"b":"1335"}],
+  ["w-spirac-usa-inc","SPIRAC (USA) INC.",[["SH","",95]],"Not verified","n",{"b":"6753"}],
+  ["w-spiral-water-technologies-inc","Spiral Water Technologies, Inc.",[["CL","",95]],"Not verified","n",{"b":"8654"}],
+  ["w-sprayroq-inc","Sprayroq Inc",[["OC","",95]],"Not verified","n",{"b":"7128"}],
+  ["w-srs-crisafulli-inc","SRS Crisafulli, Inc.",[["PB","",95]],"Not verified","n",{"b":"1453"}],
+  ["w-stainless-piping-specialists","Stainless Piping Specialists",[["OC","",95]],"Not verified","n",{"b":"1231"}],
+  ["w-statiflo-corp","Statiflo Corp",[["CL","",95]],"Not verified","n",{"b":"1338"}],
+  ["w-stenner-pump-company","Stenner Pump Company",[["PB","",95],["DS","",95]],"Not verified","n",{"b":"1045"}],
+  ["w-stf-filters","STF Filters",[["CL","",95]],"Not verified","n",{"b":"3153"}],
+  ["w-stircor","Stircor",[["CL","",95]],"Not verified","n",{"b":"2257"}],
+  ["w-stormharvester","StormHarvester",[["OC","",95]],"Not verified","n",{"b":"1300"}],
+  ["w-straub-couplings","Straub Couplings",[["OC","",95]],"Not verified","n",{"b":"8821"}],
+  ["w-structural-technologies","Structural Technologies",[["OC","",95]],"Not verified","n",{"b":"8412"}],
+  ["w-sulfilogger-a-s","SulfiLogger A/S",[["IA","",95]],"Not verified","n",{"b":"3118"}],
+  ["w-suncor-stainless","Suncor Stainless",[["OC","",95]],"Not verified","n",{"b":"9118"}],
+  ["w-superior-tank-company-inc","Superior Tank Company, Inc.",[["OC","",95]],"Not verified","n",{"b":"6619"}],
+  ["w-supmea-instrument-pte-ltd","SUPMEA INSTRUMENT PTE. LTD.",[["IA","",95]],"Not verified","n",{"b":"8716"}],
+  ["w-sustainable-generation-gore-cover","Sustainable Generation / Gore Cover",[["OD","",95]],"Not verified","n",{"b":"3017"}],
+  ["w-swaby-lobeline-pump-co","Swaby Lobeline Pump Co",[["PB","",95]],"Not verified","n",{"b":"4337"}],
+  ["w-swan-analytical-usa-inc","Swan Analytical USA Inc.",[["IA","",95]],"Not verified","n",{"b":"2537"}],
+  ["w-tank-connection-llc","Tank Connection, LLC",[["OC","",95]],"Not verified","n",{"b":"2238"}],
+  ["w-tanklife-industries-co-ltd","TANKLIFE INDUSTRIES CO., LTD.",[["OC","",95]],"Not verified","n",{"b":"7719"}],
+  ["w-tarsco-bolted-tank","Tarsco Bolted Tank",[["OC","",95]],"Not verified","n",{"b":"3109"}],
+  ["w-teekay-couplings-taylor-kerr-couplings-ltd","Teekay Couplings (Taylor Kerr Couplings) Ltd",[["OC","",95]],"Not verified","n",{"b":"6646"}],
+  ["w-teledyne-gas-and-flame-detection","Teledyne Gas and Flame Detection",[["IA","",95]],"Teledyne (named in directory listing)","v",{"p":"teledyne","b":"3217"}],
+  ["w-teledyne-labs","Teledyne LABS",[["IA","",95]],"Teledyne (named in directory listing)","v",{"p":"teledyne","b":"3217"}],
+  ["w-teledyne-water","Teledyne Water",[["IA","",95]],"Teledyne (named in directory listing)","v",{"p":"teledyne","b":"3217"}],
+  ["w-teral-pumps-fans-north-america-ltd","Teral Pumps & Fans North America Ltd.",[["PB","",95]],"Not verified","n",{"b":"9319"}],
+  ["w-tetrasolv-filtration-inc","Tetrasolv Filtration, Inc",[["CL","",95]],"Not verified","n",{"b":"335"}],
+  ["w-the-bilco-company","The BILCO Company",[["OC","",95]],"Not verified","n",{"b":"7746"}],
+  ["w-the-perfect-van-pak-jetter","The Perfect Van Pak Jetter",[["OC","",95]],"Not verified","n",{"b":"8913"}],
+  ["w-thomas-pump-machinery","Thomas Pump & Machinery",[["PB","",95]],"Not verified","n",{"b":"8023"}],
+  ["w-thompson-fabricating","Thompson Fabricating",[["OC","",95]],"Not verified","n",{"b":"1959"}],
+  ["w-thompson-pipe-group","Thompson Pipe Group",[["OC","",95]],"Not verified","n",{"b":"2239"}],
+  ["w-thompson-pump-and-manufacturing-company","Thompson Pump and Manufacturing Company",[["PB","",95]],"Not verified","n",{"b":"7929"}],
+  ["w-thordon-bearings-inc","Thordon Bearings Inc.",[["PB","",95]],"Not verified","n",{"b":"7912"}],
+  ["w-titan-flow-control","Titan Flow Control",[["VG","",95]],"Not verified","n",{"b":"463"}],
+  ["w-tnemec-company-inc","Tnemec Company, Inc.",[["OC","",95]],"Not verified","n",{"b":"6129"}],
+  ["w-tomorrow-water","Tomorrow Water",[["CL","",95],["MB","",95]],"Not verified","n",{"b":"2810"}],
+  ["w-toray-membrane-usa-inc","Toray Membrane USA, Inc.",[["MB","",95]],"Not verified","n",{"b":"945"}],
+  ["w-toshiba","Toshiba",[["MD","",95],["EL","",95]],"Not verified","n",{"b":"3208"}],
+  ["w-tradewinds-power-corp","Tradewinds Power Corp",[["EL","",95]],"Not verified","n",{"b":"9629"}],
+  ["w-transient-detect","Transient Detect",[["OC","",95]],"Not verified","n",{"b":"455"}],
+  ["w-trident-actuators","Trident Actuators",[["VG","",95]],"Not verified","n",{"b":"8529"}],
+  ["w-trillium-flow-technologies","Trillium Flow Technologies",[["PB","",95],["VG","",95]],"Not verified","n",{"b":"2653"}],
+  ["w-triplepoint-an-axius-water-company","Triplepoint, an Axius Water company",[["SG","",95],["CL","",95],["AE","",95]],"Axius Water, now part of Oldcastle, a CRH company (per directory listing)","v",{"p":"axius","b":"7839"}],
+  ["w-troy-valve","Troy Valve",[["VG","",95]],"Not verified","n",{"b":"2411"}],
+  ["w-trumbull-mfg","Trumbull MFG",[["OC","",95]],"Not verified","n",{"b":"3935"}],
+  ["w-tsurumi-pump","Tsurumi Pump",[["PB","",95]],"Not verified","n",{"b":"4241"}],
+  ["w-turner-designs","Turner Designs",[["IA","",95]],"Not verified","n",{"b":"864"}],
+  ["w-tusk-industrial-fybroc-sethco-dean","Tusk Industrial (Fybroc, Sethco, Dean)",[["PB","",95]],"Not verified","n",{"b":"8122"}],
+  ["w-u-s-pipe","U.S. Pipe",[["OC","",95]],"Not verified","n",{"b":"6651"}],
+  ["w-ultraaqua-uv-ozone-systems","UltraAqua UV & OZONE SYSTEMS",[["DS","",95]],"Not verified","n",{"b":"2553"}],
+  ["w-underground-magnetics","Underground Magnetics",[["OC","",95]],"Not verified","n",{"b":"8642"}],
+  ["w-unisense-environment","Unisense Environment",[["IA","",95]],"Not verified","n",{"b":"4609"}],
+  ["w-unisol-membrane-technology","UNISOL Membrane Technology",[["MB","",95]],"Not verified","n",{"b":"4670"}],
+  ["w-united-blower-inc","United Blower Inc",[["PB","",95]],"Not verified","n",{"b":"8329"}],
+  ["w-universal-blower-pac","Universal Blower Pac",[["PB","",95]],"Not verified","n",{"b":"8315"}],
+  ["w-unox-valve-usa-llc","UNOX VALVE USA LLC",[["VG","",95]],"Not verified","n",{"b":"9618"}],
+  ["w-usf-fabrication-inc","USF Fabrication Inc",[["OC","",95]],"Not verified","n",{"b":"3653"}],
+  ["w-uv-pure-technologies","UV Pure Technologies",[["OC","",95]],"Not verified","n",{"b":"4009"}],
+  ["w-vac-con-inc","Vac-Con, Inc.",[["OC","",95]],"Not verified","n",{"b":"3736"}],
+  ["w-vactor-manufacturing-llc","Vactor Manufacturing, LLC",[["OC","",95]],"Not verified","n",{"b":"4029"}],
+  ["w-valmet-inc","Valmet, Inc.",[["SC","",95]],"Not verified","n",{"b":"3417"}],
+  ["w-vanton-pump-equipment-corp","Vanton Pump & Equipment Corp.",[["PB","",95]],"Not verified","n",{"b":"2635"}],
+  ["w-vapar","VAPAR",[["OC","",95]],"Not verified","n",{"b":"457"}],
+  ["w-vega-americas","VEGA Americas",[["IA","",95]],"Not verified","n",{"b":"7759"}],
+  ["w-velodyne-systems-a-cleanwater1-company","VeloDyne Systems, A Cleanwater1 Company",[["SH","",84],["OD","",84],["DS","",84]],"Cleanwater1, which Veralto closed Oct 5, 2026 (per directory listing and deal news)","v",{"p":"veralto","b":"3606","b5":"booth n/a in text"}],
+  ["w-verder-inc","Verder Inc.",[["PB","",95]],"Not verified","n",{"b":"3117"}],
+  ["w-victaulic","Victaulic",[["OC","",95]],"Not verified","n",{"b":"2641"}],
+  ["w-virtual-polymer-compounds-llc-vpc-fiberglass","Virtual Polymer Compounds, LLC (VPC Fiberglass)",[["OC","",95]],"Not verified","n",{"b":"2162"}],
+  ["w-vogelsang-usa","Vogelsang USA",[["PB","",95],["SG","",95]],"Not verified","n",{"b":"4719"}],
+  ["w-voltea-water","Voltea Water",[["CL","",95]],"Not verified","n",{"b":"8557"}],
+  ["w-vontron-technology-co-ltd","Vontron Technology Co., Ltd.",[["MB","",95]],"Not verified","n",{"b":"845"}],
+  ["w-vortex-companies","Vortex Companies",[["OC","",95]],"Not verified","n",{"b":"2158"}],
+  ["w-vtscada-by-trihedral","VTScada By Trihedral",[["SC","",95]],"Not verified","n",{"b":"7947"}],
+  ["w-w-w-fiberglass-tank","W&W Fiberglass Tank",[["OC","",95]],"Not verified","n",{"b":"8025"}],
+  ["w-wachs-utility-products","Wachs Utility Products",[["OC","",95]],"Not verified","n",{"b":"5739","b5":"3605"}],
+  ["w-wallace-and-tiernan-xylem","Wallace and Tiernan®, Xylem",[["DS","",95]],"Xylem (named in directory listing)","v",{"p":"xylem","b":"4528","b5":"1221"}],
+  ["w-warminster-fiberglass","Warminster Fiberglass",[["OC","",95]],"Not verified","n",{"b":"1253","b5":"7533"}],
+  ["w-warren-environmental","Warren Environmental",[["OC","",95]],"Not verified","n",{"b":"759","b5":"4425"}],
+  ["w-wastecorp-pumps","Wastecorp Pumps",[["PB","",95]],"Not verified","n",{"b":"4053","b5":"1062"}],
+  ["w-watson-marlow-fluid-technology-solutions","Watson-Marlow Fluid Technology Solutions",[["PB","",95]],"Not verified","n",{"b":"3335","b5":"2257"}],
+  ["w-waukesha-cherry-burrell","Waukesha Cherry-Burrell",[["PB","",95]],"Not verified","n",{"b":"4541"}],
+  ["w-webtrol-pumps","Webtrol Pumps",[["PB","",95]],"Not verified","n",{"b":"4362","b5":"7215"}],
+  ["w-wessels-company","Wessels Company",[["OC","",95]],"Not verified","n",{"b":"6746","b5":"234"}],
+  ["w-westfall-manufacturing-co","Westfall Manufacturing Co.",[["CL","Static mixers; venturi flowmeters",106],["IA","Static mixers; venturi flowmeters",106]],"Not verified","n",{"b":"3953","b5":"3741"}],
+  ["w-westlake-pipe-fittings","Westlake Pipe & Fittings",[["OC","",95]],"Not verified","n",{"b":"Not in 2026 list","b5":"4678"}],
+  ["w-whipps-inc","Whipps Inc",[["VG","Custom fabricated gates and water control equipment",107]],"Not verified","n",{"b":"3801","b5":"3438"}],
+  ["w-wigen-water-technologies","Wigen Water Technologies",[["MB","UF/MF, NF/RO and media filtration systems for municipal water and wastewater",108]],"Not verified","n",{"b":"2143","b5":"2468"}],
+  ["w-wilo-usa","Wilo USA",[["PB","",95]],"Not verified","n",{"b":"3101","b5":"662"}],
+  ["w-winters-instruments","Winters Instruments",[["IA","",95]],"Not verified","n",{"b":"2107","b5":"6127"}],
+  ["w-wolong-electric-america","Wolong Electric America",[["MD","",95]],"Not verified","n",{"b":"7747"}],
+  ["w-world-water-works-inc","World Water Works, Inc.",[["CL","",95]],"Not verified","n",{"b":"3445","b5":"919"}],
+  ["w-worldwide-electric-corporation","WorldWide Electric Corporation",[["MD","",95]],"Not verified","n",{"b":"7653"}],
+  ["w-xylem-vue","Xylem Vue",[["SC","",95]],"Xylem (named in directory listing)","v",{"p":"xylem","b":"4528","b5":"1221"}],
+  ["w-yardney-water-filtration-systems","Yardney Water Filtration Systems",[["CL","",95]],"Not verified","n",{"b":"1357"}],
+  ["w-yokogawa","Yokogawa",[["IA","",95],["SC","",95]],"Not verified","n",{"b":"1101","b5":"7518"}],
+  ["w-zoeller-engineered-products","Zoeller Engineered Products",[["PB","",95]],"Not verified","n",{"b":"7039","b5":"431"}],
+  ["w-zwitterco","ZwitterCo",[["MB","",95]],"Not verified","n",{"b":"2658"}],
+];
+// parent: [id, label, {i: note, s: sources, p: parentId, b, b5, w, wa: listing areas, ws, l: listing flag, n: news}]
+const PAR_ROWS = [
+  ["xylem","Xylem Inc.",{"i":"NYSE: XYL. Brands in this graph: Flygt/Godwin, Sanitaire, Wedeco, YSI/TriOS, Cornell/Roper.","s":[0],"b":"4528","b5":"1221","w":"Xylem","wa":["pumps","clarifiers","aeration","disinfection","instruments","scada"],"ws":95,"l":1,"n":[["Dec 8, 2026","Xylem Vue 'Vue Harness': AI agent orchestration and governance layer with human approval for consequential actions",89],["Listed","Xylem Water Solutions USA location in Mira Loma (Jurupa Valley) per a third-party directory; current status not confirmed",90]]}],
+  ["veralto","Veralto",{"i":"Owns Hach, Trojan, In-Situ and Cleanwater1 (closed Oct 5, 2026); Nedap UV pending.","s":[84]}],
+  ["chart","Chart Industries",{"i":"Acquired by Baker Hughes (closed Jul 16, 2026); now a Baker Hughes segment covering air and gas handling.","s":[91],"p":"bakerhughes"}],
+  ["bakerhughes","Baker Hughes",{"i":"Closed Chart Industries acquisition Jul 16, 2026.","s":[91]}],
+  ["mcnish","McNish Water",{"i":"Listed as Walker Process parent on the Walker Process site.","s":[24]}],
+  ["metawater","METAWATER",{"i":"Listed as Aqua-Aerobic Systems parent on the Aqua-Aerobic site.","s":[25]}],
+  ["axius","Axius Water (Oldcastle Infrastructure / CRH)",{"i":"Listed as EDI parent on the EDI site.","s":[27],"b":"5938, 7425","w":"Axius Water, now part of Oldcastle, a CRH Company","wa":["screens","clarifiers","aeration"],"ws":95,"l":1}],
+  ["veolia","Veolia",{"i":"Owns 100% of Water Technologies and Solutions since Jun 30, 2025; agreed Dec 1, 2026 to buy 90% of N-Tech (China).","s":[29]}],
+  ["dupont","DuPont",{"i":"Parent of DuPont Water Solutions.","s":[30]}],
+  ["koch","Koch",{"i":"Parent of Koch Separation Solutions.","s":[32]}],
+  ["kuraray","Kuraray",{"i":"Listed as Calgon Carbon parent on the Calgon Carbon site.","s":[46]}],
+  ["hitachi","Hitachi Ltd",{"i":"Parent of Hitachi Energy.","s":[77]}],
+  ["teledyne","Teledyne",{"i":"Parent of Teledyne ISCO.","s":[83]}],
+  ["badger","Badger Meter, Inc.",{"i":"SmartCover / Data Flow Systems entity merged into Badger Meter, Inc. effective Jan 1, 2026.","s":[85],"b":"2028","b5":"1838","w":"Badger Meter","wa":["instruments"],"ws":95,"l":1}],
+  ["tpg","TPG",{"i":"Bought Proficy from GE Vernova (closed Mar 2, 2026).","s":[87]}],
+  ["mitsubishi","Mitsubishi Electric",{"i":"Parent of ICONICS (GENESIS64).","s":[88]}],
+  ["itt","ITT Inc.",{"i":"Named as parent in the WEFTEC exhibitor directory listing for: ITT Engineered Valves; ITT Goulds Pumps; ITT Inc.; ITT Mixing Solutions.","s":[95]}],
+  ["energenecs","Energenecs",{"i":"Named as parent in the WEFTEC exhibitor directory listing for: Groth Biogas, a division of Energenecs.","s":[95]}],
+  ["dwyeromega","DwyerOmega",{"i":"Named as parent in the WEFTEC exhibitor directory listing for: Macurco, a DwyerOmega brand / TEC Sales.","s":[95]}],
+  ["pentair","Pentair",{"i":"Named as parent in the WEFTEC exhibitor directory listing for: Pentair - Fairbanks Nijhuis, Hydromatic, Myers, Hydra-Stop.","s":[95]}],
+  ["franklin","Franklin Electric",{"i":"Named as parent in the WEFTEC exhibitor directory listing for: Pioneer Pump, a Franklin Electric Brand.","s":[95]}],
+  ["cognesense","Cognesense",{"i":"Named as parent in the WEFTEC exhibitor directory listing for: Shand & Jurs Biogas, a Cognesense Company.","s":[95]}],
+];
+const DEALS = [
+  {"id":"d_keen","label":"Kinetiflo Group / Keen Pump Company","date":"Sep 17, 2026","status":"Announced","info":"Ashland, Ohio wastewater pump manufacturer joined Kinetiflo Group as its third division, expanding its water and wastewater pump portfolio.","src":[105],"by":"w-kinetiflo-group","tg":["w-keen-pump-company"]},
+  {"id":"d_rotork","label":"ABB / Rotork","date":"Jul 16, 2026","status":"Offer recommended; close expected 1H 2027","info":"Recommended cash offer (~$5.5B EV) for Rotork; Rotork to run as a separate division in ABB Automation.","src":[60],"by":"abb","tg":["rotork"]},
+  {"id":"d_cornell","label":"Xylem / Cornell Pump and Roper Pump","date":"Nov 9, 2026","status":"Closed","info":"~$1.5B purchase from Indicor; adds solids-handling and suction-lift pumps. Xylem also closed WaterFleet (Sep 2, 2026).","src":[1],"by":"xylem","tg":["cornellroper"]},
+  {"id":"d_trios","label":"Xylem / TriOS","date":"Jul 1, 2026","status":"Closed","info":"TriOS optical water-quality sensors.","src":[1],"by":"xylem","tg":["ysi"]},
+  {"id":"d_cw1","label":"Veralto / Cleanwater1","date":"Oct 5, 2026","status":"Closed","info":"$465M; on-site hypochlorite (Microclor, Monoclor), Polyblend polymer systems, I-Box odor control; ~25,000 installed units. Joins Trojan in Veralto Water Quality.","src":[41,84],"by":"veralto","tg":["cleanwater1"]},
+  {"id":"d_insitu","label":"Veralto / In-Situ","date":"Jan 22, 2026","status":"Closed","info":"~$426M net; water-quality and level instruments; paired with OTT HydroMet.","src":[92,84],"by":"veralto","tg":["insitu"]},
+  {"id":"d_nedap","label":"Trojan Technologies / Nedap UV","date":"Nov 23, 2026","status":"Signed; close expected 2027","info":"UV lamp power supplies and controls used by UV system makers.","src":[49],"by":"trojan","tg":[]},
+  {"id":"d_lonestar","label":"Ingersoll Rand / Lone Star Blower","date":"Aug 3, 2026","status":"Announced","info":"Blower technologies, rental and service.","src":[13],"by":"ingersoll","tg":["lonestar"]},
+  {"id":"d_chart","label":"Baker Hughes / Chart Industries (incl. Howden)","date":"Jul 16, 2026","status":"Closed","info":"Chart becomes a new Baker Hughes segment covering air and gas handling.","src":[91],"by":"bakerhughes","tg":["chart"]},
+  {"id":"d_proficy","label":"GE Vernova sells Proficy to TPG","date":"Mar 2, 2026","status":"Closed","info":"Proficy HMI/SCADA software (iFIX, CIMPLICITY) now under TPG ownership.","src":[87],"by":"tpg","tg":["proficy"]},
+  {"id":"d_ntech","label":"Veolia / N-Tech (China)","date":"Dec 1, 2026","status":"Agreed, subject to approvals","info":"90% stake in a Chinese membrane manufacturer.","src":[93],"by":"veolia","tg":[]},
+  {"id":"d_wts","label":"Veolia buys CDPQ's 30% of WTS","date":"Jun 30, 2025","status":"Closed","info":"$1.75B; Veolia now owns 100% of Water Technologies and Solutions (ZeeWeed and other lines).","src":[29],"by":"veolia","tg":["veoliawts"]},
+  {"id":"d_grundbrand","label":"Grundfos brand consolidation","date":"Aug 18, 2026","status":"Effective","info":"MECO, Water Works and Newterra move to the Grundfos brand; US legal entities unchanged.","src":[3],"by":"grundfos","tg":[]},
+  {"id":"d_euwa","label":"Grundfos / EUWA (Germany)","date":"Jun 26, 2026","status":"Announced","info":"Water-treatment specialist, mainly beverage industry.","src":[94],"by":"grundfos","tg":[]},
+  {"id":"d_smartcover","label":"Badger Meter absorbs SmartCover entity","date":"Jan 1, 2026","status":"Effective","info":"SmartCover / Data Flow Systems (acquired Jan 31, 2025, $185M) merged into Badger Meter, Inc.; POs and invoices now in Badger Meter's name.","src":[85],"by":"badger","tg":["smartcover"]},
+];
+const ADV = [
+  ["ICSA-26-344-01","2026-12-10","inductive","Cirrus Link / Inductive Automation","MQTT Engine module for Ignition","9.8"],
+  ["ICSA-26-342-03","2026-12-08","hitachienergy","Hitachi Energy","RTU500 series CMU","8.2"],
+  ["ICSA-26-321-09","2026-11-17","siemens","Siemens","SIMATIC WinCC","7.8"],
+  ["ICSA-26-300-02","2026-10-27","iconics","Mitsubishi Electric","GENESIS64 / ICONICS Suite and related","9.1"],
+  ["ICSA-26-295-14","2026-10-22","siemens","Siemens","SIMATIC S7 PLCs web server","9.6"],
+  ["ICSA-26-295-13","2026-10-22","siemens","Siemens","WinCC","8.8"],
+  ["ICSA-26-286-01","2026-10-13","inductive","Inductive Automation","Ignition","8.8"],
+  ["ICSA-26-279-06","2026-10-06","hitachienergy","Hitachi Energy","RTU500","9.8"],
+  ["ICSA-26-260-04","2026-09-17","schneider","Schneider Electric","Modicon M340 controller and comm modules","7.5"],
+  ["ICSA-26-246-06","2026-09-03","inductive","Inductive Automation","Ignition","8.8"],
+  ["ICSA-26-246-05","2026-09-03","rockwell","Rockwell Automation","1756-ENBT module","7.5"],
+  ["ICSA-26-244-05","2026-09-01","rockwell","Rockwell Automation","ControlLogix, CompactLogix, GuardLogix families","7.5"],
+  ["ICSA-26-225-01","2026-08-13","aveva","AVEVA","Enterprise SCADA","7.1"],
+  ["ICSA-26-204-05","2026-07-23","rockwell","Rockwell Automation","ThinManager","8.1"],
+  ["ICSA-26-197-06","2026-07-16","rockwell","Rockwell Automation","CompactLogix, ControlLogix, GuardLogix","8.6"],
+  ["ICSA-26-195-04","2026-07-14","rockwell","Rockwell Automation","1715-AENTR EtherNet/IP adapter","10.0"],
+  ["ICSA-26-160-01","2026-06-09","schneider","Schneider Electric","Modicon network managed switches","9.0"],
+  ["ICSA-26-134-15","2026-05-14","siemens","Siemens","SIMATIC S7 PLC web server","9.1"],
+  ["ICSA-26-132-05","2026-05-12","abb","ABB","AC500 V3 PLC","9.8"],
+  ["ICSA-26-071-06","2026-03-12","inductive","Inductive Automation","Ignition","6.3"],
+  ["ICSA-26-015-03","2026-01-15","siemens","Siemens","TeleControl Server Basic","8.8"],
+];
+const SRC = [
+  "https://www.xylem.com/en-us/info/flygt-baba/",
+  "https://h2oglobalnews.com/xylem-completes-acquisition-cornell-roper-pump/",
+  "https://www.thedriller.com/articles/93752-grundfos-extends-baba-product-offering-with-a-dedicated-product-line",
+  "https://www.grundfos.com/us/about-us/media/latest-news/meco-waterworks-newterra-transition-to-grundfos",
+  "https://www.ksb.com/en-us",
+  "https://www.chopperpumps.com/",
+  "https://www.sulzer.com/en",
+  "https://www.grpumps.com/",
+  "https://www.smithandloveless.com/",
+  "https://www.smithandloveless.com/news-articles/smith-loveless-introduces-cst-channel-horizontal-drum-fine-screening-technology",
+  "https://www.aerzen.com/news/releases/archive/article/aerzen-launches-new-baba-compliant-blowers",
+  "https://www.kaeser.com/",
+  "https://www.atlascopco.com/en-us/compressors",
+  "https://www.nasdaq.com/press-release/ingersoll-rand-expands-key-blower-technologies-rental-capabilities-and-services",
+  "https://www.howden.com/en-us/products/blowers",
+  "https://www.thedriller.com/articles/93447-inovair-becomes-first-to-offer-baba-compliant-high-efficiency-blowers",
+  "https://www.huber-technology.com/",
+  "https://www.duperon.com/",
+  "https://www.jwce.com/about/",
+  "https://www.jwce.com/contact/",
+  "https://www.hydro-int.com/en",
+  "https://www.lakeside-equipment.com/",
+  "https://www.ovivowater.com/",
+  "https://www.westech-inc.com/",
+  "https://www.walker-process.com/",
+  "https://www.aqua-aerobic.com/",
+  "https://www.xylem.com/en-us/brands/sanitaire/",
+  "https://www.wastewater.com/",
+  "https://www.ssiaeration.com/",
+  "https://app.mergerlinks.com/transactions/2025-05-07-veolia-water-technologies-solutions/dealmakers",
+  "https://www.dupont.com/water.html",
+  "https://www.kubota-membrane.com/",
+  "https://www.kochseparation.com/",
+  "https://www.andritz.com/separation-en",
+  "https://www.alfalaval.us/",
+  "https://www.centrisys-cnp.com/",
+  "https://www.rotary-press.com/",
+  "https://waterbriefing.org/news-showcase/item/26301-south-west-water-explores-new-approach-to-sludge-dewatering-in-uk-first-municipal-trial",
+  "https://www.komline.com/",
+  "https://www.schwingbioset.com/",
+  "https://www.newswire.com/newsroom/en/utilities/374waters-airscwo-system-arrives-at-orange-county-sanitation-districts-plant-no.-1-1550985",
+  "https://www.nasdaq.com/press-release/veralto-signs-agreement-acquire-cleanwater1-2026-08-19",
+  "https://www.anaergia.com/",
+  "https://www.varec-biogas.com/",
+  "https://www.unisonsolutions.com/",
+  "https://www.greenlane.com/",
+  "https://www.calgoncarbon.com/",
+  "https://www.purafil.com/",
+  "https://h2oglobalnews.com/trojan-technologies-trojanuvfocus-water-reuse/",
+  "https://www.nedap.com/en/news/nedap-signs-agreement-to-sell-uv-business-to-trojan-technologies",
+  "https://www.xylem.com/en-us/brands/wedeco/",
+  "https://www.denora.com/",
+  "https://www.blue-white.com/applications/industrial-water-and-wastewater-treatment/embed/",
+  "https://www.prweb.com/releases/accurate-fluid-measurement-reaches-new-speed-industrial-machinery-leader-launches-accelerated-delivery-for-chemical-metering-pumps-302862562.html",
+  "https://www.prominent.us/",
+  "https://www.dezurik.com/wp-content/uploads/2025/02/DeZURIK-BABA-Build-America-Buy-America-Act_10.00-19_Nov24-1.pdf",
+  "https://www.wateronline.com/doc/mueller-offers-expansive-portfolio-of-baba-compliant-products-0001",
+  "https://storage.pardot.com/913151/1753450258EuBvCBqE/MWA034_BABA_Product_Brochure_Digital_Final_12042024__5_.pdf",
+  "https://www.valmatic.com/",
+  "https://www.rodneyhunt.com/",
+  "https://new.abb.com/news/detail/137499/abb-expands-automation-offering-with-acquisition-of-rotork",
+  "https://www.auma.com/en/",
+  "https://new.abb.com/motors-generators",
+  "https://www.abb.com/global/en/areas/electrification/services/life-cycle-management/lcm-update-2026-07",
+  "https://www.weg.net/institutional/US/en/",
+  "https://www.danfoss.com/en-us/products/dds/low-voltage-drives/vlt-drives/vlt-aqua-drive-fc-202/",
+  "https://www.rockwellautomation.com/",
+  "https://theautomationblog.com/is-your-allen-bradley-pac-going-end-of-life-the-2026-2027-logix-lifecycle-guide/",
+  "https://www.goagilix.com/rockwell-automation-build-america-buy-america/",
+  "https://www.se.com/us/en/",
+  "https://www.aveva.com/",
+  "https://www.automationworld.com/factory/digital-transformation/news/55384302/schneider-electric-announces-its-us-facilities-are-nema-certified",
+  "https://www.siemens.com/us/en.html",
+  "https://starautomations.com/siemens-s7-300-type-cancellation/",
+  "https://support.industry.siemens.com/cs/document/109987812/information-on-product-phase-out-of-central-s7-400-modules?dti=0&lc=en-ZA",
+  "https://www.eaton.com/us/en-us.html",
+  "https://www.powellind.com/",
+  "https://www.hitachienergy.com/",
+  "https://www.hach.com/",
+  "https://www.hach.com/resources/baba",
+  "https://www.endress.com/en/endress-hauser-group/endresshauser-at-a-glance/worldwide-network/liquid-analysis-in-anaheim",
+  "https://www.emerson.com/en-us/automation/measurement-instrumentation",
+  "https://www.krohne.com/en-us",
+  "https://www.teledyneisco.com/",
+  "https://www.autobound.ai/companies/veralto/10-q",
+  "https://www.badgermeter.com/smartcover-data-flow-systems-now-badger-meter/",
+  "https://inductiveautomation.com/",
+  "https://www.gevernova.com/news/press-releases/ge-vernova-completes-sale-proficyr-software-business",
+  "https://www.mitsubishielectric.com/fa/products/",
+  "https://waterwastewaterasia.com/xylem-vue-develops-ai-agents-to-improve-decision-making-and-data-governance-for-water-utilities/",
+  "https://www.thebluebook.com/iProView/1497092/xylem-water-solutions-usa/subcontractors/locations-contacts/",
+  "https://www.worldoil.com/news/2026/7/16/baker-hughes-closes-chart-acquisition-adds-third-operating-segment/",
+  "https://www.nasdaq.com/press-release/veralto-announces-agreement-acquire-situ-and-establishes-750-million-share-repurchase",
+  "https://chemxplore.com/news/veolia-acquires-n-tech-membrane-manufacturer",
+  "https://www.grundfos.com/media/latest-news/grundfos-acquires-german-water-treatment-company-euwa",
+  "https://weftec26.mapyourshow.com/8_0/exhibitor/exhibitor-list.cfm?export=pdf",
+  "https://blueribboncorp.com/",
+  "https://www.bucherunipektin.com/bucher-hps-presses",
+  "https://www.hydro-dyne.com/about-us/",
+  "https://flowsolutions.com/about-us/",
+  "https://innovatreat.com/minimbr/",
+  "https://inpipeenergy.com/solutions/water-utilities/",
+  "https://www.watertechonline.com/industry/article/14203553/invent-product-focus-mixing-and-aeration-system",
+  "https://www.mersino.com/our-fleet/pumps/global-submersible-pumps/",
+  "https://jdvequipment.com/solids-handling/",
+  "https://www.morningstar.com/news/business-wire/20260917272574/keen-pump-company-joins-forces-with-kinetiflo-group",
+  "https://msfrank.com/products/westfall-products/",
+  "https://whipps.com/about-us/",
+  "https://wigen.com/municipal-water-and-wastewater/",
+];
+const ROSTER_SRC = 95;
+// ===== END DATA BLOCK =====
+
+</script>
+<script>
+"use strict";
+const CODE_AREA = { PB: "pumps", SG: "screens", CL: "clarifiers", AE: "aeration", MB: "membranes", SH: "solids", DG: "biogas", OD: "odor", DS: "disinfection", VG: "valves", MD: "motors", EL: "electrical", IA: "instruments", SC: "scada", OC: "other" };
+const MFRS = MFR_ROWS.map(r => {
+  const o = r[5] || {};
+  const prod = r[2].map(p => [CODE_AREA[p[0]] || p[0], p[1] === "" ? "Not yet researched" : p[1] === "*" ? "Listed under this area in the WEFTEC exhibitor directory" : p[1], p[2]]);
+  const m = { id: r[0], label: r[1], prod: prod, parent: r[3], own: r[4] };
+  if (o.p) m.pid = o.p; if (o.q) m.pend = o.q; if (o.b) m.booth = o.b; if (o.b5) m.booth25 = o.b5;
+  if (o.w) m.wname = o.w; if (o.nl) m.nolist = o.nl; if (o.n) m.news = o.n;
+  return m;
+});
+const PARENTS = PAR_ROWS.map(r => {
+  const o = r[2];
+  const p = { id: r[0], label: r[1], info: o.i, src: o.s };
+  if (o.p) p.pid = o.p; if (o.b) p.booth = o.b; if (o.b5) p.booth25 = o.b5; if (o.w) p.wname = o.w;
+  if (o.wa) p.wareas = o.wa; if (o.ws !== undefined) p.wsrc = o.ws; if (o.l) p.listing = true; if (o.n) p.news = o.n;
+  return p;
+});
+const SLATE = "#4A5866", RED = "#C8102E", W = 1240, H = 860, OVERVIEW_MIN_AREAS = 4, LABEL_ALL_MAX = 45, TABLE_PAGE = 60;
+const KIND_NAME = { a: "Process area", m: "Manufacturer / brand", p: "Parent company", d: "Deal or ownership change", c: "CISA ICS advisory" };
+const OWN_NAME = { v: "Parent named in a cited source", s: "Per company site only", n: "Not verified" };
+const EDGE_NAME = { mk: "Makes equipment for", own: "Owned by", pend: "Acquisition pending", acq: "Deal party", tgt: "Deal target", adv: "Advisory for" };
+const AREA_NAME = {}; AREAS.forEach(a => { AREA_NAME[a[0]] = a[1]; });
+const MBY = {}; MFRS.forEach(m => { MBY[m.id] = m; });
+const PBY = {}; PARENTS.forEach(p => { PBY[p.id] = p; });
+const DBY = {}; DEALS.forEach(d => { DBY[d.id] = d; });
+const CBY = {}; ADV.forEach(c => { CBY[c[0]] = c; });
+const GNODES = [
+  ...AREAS.map(a => ({ id: a[0], label: a[1], kind: "a", text: a[1] })),
+  ...MFRS.map(m => ({ id: m.id, label: m.label, kind: "m", text: [m.label, m.wname || "", m.booth || "", m.parent, ...m.prod.map(p => p[1])].join(" ") })),
+  ...PARENTS.map(p => ({ id: p.id, label: p.label, kind: "p", text: p.label + " " + p.info + " " + (p.wname || "") })),
+  ...DEALS.map(d => ({ id: d.id, label: d.label, kind: "d", text: d.label + " " + d.info })),
+  ...ADV.map(c => ({ id: c[0], label: c[0], kind: "c", text: c.join(" ") })),
+];
+const GBY = {}; GNODES.forEach(n => { GBY[n.id] = n; });
+const GEDGES = [];
+MFRS.forEach(m => {
+  m.prod.forEach(p => GEDGES.push({ a: m.id, b: p[0], kind: "mk", label: p[1], src: p[2] }));
+  if (m.pid) GEDGES.push({ a: m.id, b: m.pid, kind: "own", label: "Owned by: " + m.parent, src: m.prod[0][2] });
+  if (m.pend) GEDGES.push({ a: m.id, b: m.pend, kind: "pend", label: "Acquisition pending: " + m.parent, src: m.prod[0][2] });
+});
+PARENTS.forEach(p => {
+  if (p.pid) GEDGES.push({ a: p.id, b: p.pid, kind: "own", label: "Owned by: " + p.info, src: p.src[0] });
+  if (p.listing && p.wareas) p.wareas.forEach(a => GEDGES.push({ a: p.id, b: a, kind: "mk", label: "Listed under this area in the WEFTEC exhibitor directory", src: p.wsrc !== undefined ? p.wsrc : p.src[0] }));
+});
+DEALS.forEach(d => {
+  GEDGES.push({ a: d.by, b: d.id, kind: "acq", label: "Party to deal, " + d.date + " (" + d.status + ")", src: d.src[0] });
+  d.tg.forEach(t => GEDGES.push({ a: d.id, b: t, kind: "tgt", label: "Acquired or affected, " + d.date + " (" + d.status + ")", src: d.src[0] }));
+});
+ADV.forEach(c => GEDGES.push({ a: c[0], b: c[2], kind: "adv", label: "CISA advisory published " + c[1] + ": " + c[4], src: -1 }));
+
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const advUrl = id => "https://www.cisa.gov/news-events/ics-advisories/" + id.toLowerCase();
+const host = u => u.replace(/^https?:\/\//, "").split("/")[0].replace(/^www\./, "");
+const A = (href, label) => '<a href="' + esc(href) + '" target="_blank" rel="noreferrer">' + esc(label) + "</a>";
+const srcLink = i => A(SRC[i], host(SRC[i]));
+const srcLinks = idxs => Array.from(new Set(idxs)).map(i => srcLink(i)).join(" · ");
+const edgeSrc = e => (e.src >= 0 ? srcLink(e.src) : A(advUrl(e.a), "cisa.gov"));
+function boothText(b, b25, nolist) {
+  const parts = [];
+  if (b === "Not in 2026 list") parts.push("Not in 2026 list"); else if (b) parts.push(b);
+  if (b25 && b25 !== "booth n/a in text") parts.push("2025 program: " + b25); else if (b25) parts.push("2025 program: booth not given");
+  if (!parts.length && nolist) return nolist;
+  return parts.length ? parts.join(" · ") : "";
+}
+function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return ((h >>> 0) % 10000) / 10000; }
+const layoutCache = {};
+function layout(nodes, edges) {
+  const key = nodes.map(n => n.id).join("|");
+  if (layoutCache[key]) return layoutCache[key];
+  const n = nodes.length, idx = {}; nodes.forEach((d, i) => { idx[d.id] = i; });
+  const x = new Array(n).fill(W / 2), y = new Array(n).fill(H / 2);
+  const pinned = new Array(n).fill(false), placed = new Array(n).fill(false);
+  const cx = W / 2, cy = H / 2;
+  const areas = nodes.filter(d => d.kind === "a"), m = areas.length;
+  const rx = m <= 1 ? 0 : Math.min(440, 150 * m), ry = m <= 1 ? 0 : Math.min(330, 110 * m);
+  areas.forEach((d, i) => { const t = -Math.PI / 2 + (2 * Math.PI * (i + 0.5)) / Math.max(1, m); const j = idx[d.id]; x[j] = cx + rx * Math.cos(t); y[j] = cy + ry * Math.sin(t); pinned[j] = true; placed[j] = true; });
+  const E = []; edges.forEach(e => { const a = idx[e.a], b = idx[e.b]; if (a !== undefined && b !== undefined) E.push([a, b, e.kind]); });
+  const adj = nodes.map(() => []); E.forEach(e => { adj[e[0]].push(e[1]); adj[e[1]].push(e[0]); });
+  for (let pass = 0; pass < 4; pass++) {
+    nodes.forEach((d, i) => {
+      if (placed[i]) return;
+      const nb = adj[i].filter(j => placed[j]); if (!nb.length && pass < 3) return;
+      let sx = 0, sy = 0; nb.forEach(j => { sx += x[j]; sy += y[j]; });
+      const bx = nb.length ? sx / nb.length : cx, by = nb.length ? sy / nb.length : cy;
+      const ang = hash(d.id) * Math.PI * 2, r = 30 + hash(d.id + "r") * 40;
+      x[i] = bx + (bx - cx) * 0.15 + r * Math.cos(ang); y[i] = by + (by - cy) * 0.15 + r * Math.sin(ang); placed[i] = true;
+    });
+  }
+  const k = Math.min(70, Math.sqrt((W * H) / Math.max(n, 1)) * 0.5); let temp = W / 10;
+  const dx = new Array(n).fill(0), dy = new Array(n).fill(0);
+  for (let it = 0; it < 300; it++) {
+    dx.fill(0); dy.fill(0);
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+      let ddx = x[i] - x[j], ddy = y[i] - y[j]; let d2 = ddx * ddx + ddy * ddy;
+      if (d2 < 0.01) { ddx = 0.1; ddy = 0.1; d2 = 0.02; }
+      if (d2 > 9 * k * k) continue;
+      const d = Math.sqrt(d2), f = (k * k) / d;
+      dx[i] += (ddx / d) * f; dy[i] += (ddy / d) * f; dx[j] -= (ddx / d) * f; dy[j] -= (ddy / d) * f;
+    }
+    E.forEach(e => { const a = e[0], b = e[1]; const ddx = x[a] - x[b], ddy = y[a] - y[b]; const d = Math.sqrt(ddx * ddx + ddy * ddy) || 0.1; const f = ((d * d) / k) * (e[2] === "mk" ? 0.7 : 1.2);
+      dx[a] -= (ddx / d) * f; dy[a] -= (ddy / d) * f; dx[b] += (ddx / d) * f; dy[b] += (ddy / d) * f; });
+    for (let i = 0; i < n; i++) {
+      if (pinned[i]) continue;
+      dx[i] += (cx - x[i]) * 0.02; dy[i] += (cy - y[i]) * 0.03;
+      const d = Math.sqrt(dx[i] * dx[i] + dy[i] * dy[i]) || 1; const s = Math.min(d, temp);
+      x[i] = Math.max(30, Math.min(W - 30, x[i] + (dx[i] / d) * s)); y[i] = Math.max(24, Math.min(H - 24, y[i] + (dy[i] / d) * s));
+    }
+    temp *= 0.985;
+  }
+  const out = {}; nodes.forEach((d, i) => { out[d.id] = [x[i], y[i]]; });
+  layoutCache[key] = out; return out;
+}
+const defaultAreas = () => { const r = {}; AREAS.forEach(a => { r[a[0]] = a[0] !== "other"; }); return r; };
+
+const S = { areaSel: defaultAreas(), showPar: true, showDeals: true, showAdv: false, showNV: true, query: "", sel: "pumps", hov: "", sortBy: "area", labels: "auto", forceDetail: false, page: 0 };
+
+function compute() {
+  const areaSel = S.areaSel;
+  const selAreas = AREAS.filter(a => areaSel[a[0]]).map(a => a[0]);
+  const visible = new Set();
+  selAreas.forEach(a => visible.add(a));
+  MFRS.forEach(m => { if ((S.showNV || m.own !== "n") && m.prod.some(p => areaSel[p[0]])) visible.add(m.id); });
+  PARENTS.forEach(p => { if (p.listing && p.wareas && p.wareas.some(a => areaSel[a])) visible.add(p.id); });
+  if (S.showPar) { let ch = true; while (ch) { ch = false; GEDGES.forEach(e => { if (e.kind === "own" && visible.has(e.a) && !visible.has(e.b)) { visible.add(e.b); ch = true; } }); } }
+  if (S.showDeals) DEALS.forEach(d => { if (d.tg.length ? d.tg.some(t => visible.has(t)) : visible.has(d.by)) visible.add(d.id); });
+  if (S.showAdv) ADV.forEach(c => { if (visible.has(c[2])) visible.add(c[0]); });
+  const vNodes = GNODES.filter(n => visible.has(n.id));
+  const vEdges = GEDGES.filter(e => visible.has(e.a) && visible.has(e.b));
+  const q = S.query.trim().toLowerCase();
+  const matches = new Set();
+  if (q) GNODES.forEach(n => { if (n.text.toLowerCase().includes(q)) matches.add(n.id); });
+  const overview = selAreas.length >= OVERVIEW_MIN_AREAS && !S.forceDetail && q === "";
+  let detailNodes = vNodes;
+  if (q) {
+    const keep = new Set();
+    vNodes.forEach(n => { if (matches.has(n.id)) keep.add(n.id); });
+    vEdges.forEach(e => { if (matches.has(e.a)) keep.add(e.b); if (matches.has(e.b)) keep.add(e.a); });
+    selAreas.forEach(a => { if (keep.size) keep.add(a); });
+    detailNodes = vNodes.filter(n => keep.has(n.id));
+  }
+  const detailIds = new Set(detailNodes.map(n => n.id));
+  const detailEdges = vEdges.filter(e => detailIds.has(e.a) && detailIds.has(e.b));
+  const areaCount = {}; AREAS.forEach(a => { areaCount[a[0]] = 0; });
+  MFRS.forEach(m => { if (S.showNV || m.own !== "n") new Set(m.prod.map(p => p[0])).forEach(a => { areaCount[a] = (areaCount[a] || 0) + 1; }); });
+  const visMatches = GNODES.filter(n => matches.has(n.id) && n.kind !== "a" && (visible.has(n.id) || overview));
+  const selNode = GBY[S.sel] || GBY["pumps"];
+  const selEdges = GEDGES.filter(e => e.a === selNode.id || e.b === selNode.id);
+  return { selAreas, visible, vNodes, vEdges, q, matches, overview, detailNodes, detailEdges, areaCount, visMatches, selNode, selEdges };
+}
+function setOnly(id) {
+  S.forceDetail = false; S.page = 0;
+  if (id === "all") { const r = {}; AREAS.forEach(a => { r[a[0]] = true; }); S.areaSel = r; return; }
+  if (id === "default") { S.areaSel = defaultAreas(); return; }
+  const r = {}; AREAS.forEach(a => { r[a[0]] = a[0] === id; }); S.areaSel = r; S.sel = id;
+}
+function jump(id) {
+  S.sel = id;
+  const n = GBY[id]; if (!n) return;
+  const C = compute();
+  if (n.kind === "m" && !C.visible.has(id)) {
+    MBY[id].prod.forEach(p => { S.areaSel[p[0]] = true; });
+    if (MBY[id].own === "n") S.showNV = true;
+  }
+}
+const nodeR = (n, nMfrShown) => (n.kind === "a" ? 13 : n.kind === "c" ? 6 : nMfrShown > 90 ? 6 : 8);
+function shape(n, x, y, nMfrShown) {
+  const r = nodeR(n, nMfrShown);
+  if (n.kind === "a") return '<polygon points="' + x + "," + (y - r) + " " + (x + r) + "," + y + " " + x + "," + (y + r) + " " + (x - r) + "," + y + '" fill="' + RED + '" stroke="' + RED + '" stroke-width="2"/>';
+  if (n.kind === "m") { const nv = MBY[n.id].own === "n"; return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + (nv ? "var(--bg)" : SLATE) + '" stroke="' + SLATE + '" stroke-width="1.6"' + (nv ? ' stroke-dasharray="3 2"' : "") + "/>"; }
+  if (n.kind === "p") return '<rect x="' + (x - 7) + '" y="' + (y - 7) + '" width="14" height="14" rx="2" fill="var(--bg)" stroke="' + SLATE + '" stroke-width="1.8"/>';
+  if (n.kind === "d") return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="var(--bg)" stroke="' + RED + '" stroke-width="1.8" stroke-dasharray="4 3"/>';
+  return '<polygon points="' + x + "," + (y - 7) + " " + (x + 7) + "," + (y + 6) + " " + (x - 7) + "," + (y + 6) + '" fill="var(--bg)" stroke="' + RED + '" stroke-width="1.6"/>';
+}
+function edgeStyle(k) {
+  if (k === "mk") return { color: "var(--other)" };
+  if (k === "own") return { color: SLATE };
+  if (k === "adv") return { color: RED, dash: "1 3" };
+  return { color: RED, dash: "5 4" };
+}
+function table(cols, rows) {
+  if (!rows.length) return "";
+  return '<div class="tblwrap"><table><thead><tr>' + cols.map(c => "<th>" + esc(c) + "</th>").join("") + "</tr></thead><tbody>" +
+    rows.map(r => "<tr>" + r.map(c => typeof c === "object" && c !== null ? '<td class="' + (c.crit ? "crit" : "") + '">' + c.html + "</td>" : "<td>" + c + "</td>").join("") + "</tr>").join("") + "</tbody></table></div>";
+}
+const showBtn = id => '<button class="quiet" data-show="' + esc(id) + '">Show</button>';
+function props(items) { return '<dl class="props">' + items.map(it => "<dt>" + esc(it[0]) + "</dt><dd>" + it[1] + "</dd>").join("") + "</dl>"; }
+
+let built = false;
+function shell() {
+  document.getElementById("app").innerHTML =
+    '<h1>WWTP equipment manufacturers: knowledge graph</h1>' +
+    '<p class="summary">Who makes the equipment in each wastewater treatment process area, who owns them, WEFTEC booths, and which 2025-2026 deals and CISA control-system advisories touch them. Built from the Market Watch baseline and its WEFTEC exhibitor roster, as of ' + esc(AS_OF) + '. Internal research only.</p>' +
+    '<div class="callout"><b>As of ' + esc(AS_OF) + '.</b> Internal research for SOCWA leadership; not for public-facing copy. No vendor is ranked, scored, recommended or endorsed. Every manufacturer is drawn the same size, positions come from an automatic layout, and list order is by area, booth or alphabetical. "Not verified" means ownership was not confirmed from a source. Booth numbers are WEFTEC 2026 booths from the official 2026 exhibitor listing as classified on the baseline Page; where the baseline recorded a 2025 program booth, it is shown after it. Other / Collection is off by default. Cross-reference to SOCWA\'s installed equipment is pending the Plant Equipment inventory.</div>' +
+    '<nav class="toc"><a href="#graph">Interactive graph</a><a href="#details">Selected node details</a><a href="#table">Manufacturers by process area</a><a href="#deals">Deals and ownership changes</a><a href="#cisa">CISA advisories</a><a href="#gaps">Gaps</a><a href="#about">About the data</a><a href="#sources">Sources</a></nav>' +
+    '<section id="graph"><h2>Interactive graph</h2><p class="caption">With four or more areas on, the graph shows one hub per process area with its manufacturer count; click a hub to open that area. With one to three areas on, every manufacturer, parent, deal and link is drawn. Hover a node to see its name and trace its links; click it for details and sources.</p><div id="g-controls"></div><div id="g-svg"></div><p class="note" id="g-note"></p></section>' +
+    '<section id="details"></section><section id="table"></section><section id="deals"></section><section id="cisa"></section><section id="gaps"></section><section id="about"></section><section id="sources"></section>';
+  built = true;
+}
+
+function renderControls(C) {
+  const quickValue = C.selAreas.length === AREAS.length ? "all" : C.selAreas.length === 1 ? C.selAreas[0] : C.selAreas.length === AREAS.length - 1 && !S.areaSel["other"] ? "default" : "custom";
+  const quick = [["default", "All areas except Other / Collection"], ["all", "All 15 areas"], ...AREAS.map(a => [a[0], a[1] + " (" + C.areaCount[a[0]] + ")"]), ["custom", "Custom (use the switches)"]];
+  const jumps = GNODES.filter(n => n.kind !== "a").map(n => [n.id, n.label]).sort((a, b) => a[1].localeCompare(b[1]));
+  const jumpVal = GBY[S.sel] && C.selNode.kind !== "a" ? S.sel : "";
+  let h = '<div class="controls">' +
+    '<div class="field"><label for="quick">Process area</label><select id="quick">' + quick.map(o => '<option value="' + esc(o[0]) + '"' + (o[0] === quickValue ? " selected" : "") + ">" + esc(o[1]) + "</option>").join("") + "</select></div>" +
+    '<div class="field"><label for="search">Search</label><input type="search" id="search" value="' + esc(S.query) + '" placeholder="Name, brand, parent, booth or product"></div>' +
+    '<div class="field"><label for="jump">Jump to node</label><select id="jump"><option value="">Choose a node</option>' + jumps.map(o => '<option value="' + esc(o[0]) + '"' + (o[0] === jumpVal ? " selected" : "") + ">" + esc(o[1]) + "</option>").join("") + "</select></div>" +
+    '<button class="quiet" data-act="reset">Reset areas</button><button class="quiet" data-act="clear">Clear areas</button></div>';
+  h += '<div class="toggles">' + AREAS.map(a => '<label><input type="checkbox" data-area="' + a[0] + '"' + (S.areaSel[a[0]] ? " checked" : "") + ">" + esc(a[1] + (a[0] === "other" ? " (off by default)" : "")) + "</label>").join("") + "</div>";
+  h += '<div class="toggles">' +
+    '<label><input type="checkbox" data-flag="showPar"' + (S.showPar ? " checked" : "") + ">Parent companies</label>" +
+    '<label><input type="checkbox" data-flag="showDeals"' + (S.showDeals ? " checked" : "") + ">Deals and ownership changes</label>" +
+    '<label><input type="checkbox" data-flag="showAdv"' + (S.showAdv ? " checked" : "") + ">CISA advisories</label>" +
+    '<label><input type="checkbox" data-flag="showNV"' + (S.showNV ? " checked" : "") + ">Include ownership not verified</label>" +
+    (!C.overview && C.selAreas.length >= OVERVIEW_MIN_AREAS ? '<button class="quiet" data-act="hubs">Back to area hubs</button>' : "") +
+    (C.overview ? '<button class="quiet" data-act="every">Show every node</button>' : "") + "</div>";
+  if (!C.overview) h += '<div style="margin-top:12px"><span class="seg">' + [["auto", "Labels: auto"], ["all", "All labels"], ["hover", "Labels on hover"]].map(o => '<button data-labels="' + o[0] + '"' + (S.labels === o[0] ? ' class="on"' : "") + ">" + o[1] + "</button>").join("") + "</span></div>";
+  if (C.q) h += '<div class="toggles"><span class="note">' + (C.visMatches.length ? C.visMatches.length + " match" + (C.visMatches.length === 1 ? "" : "es") + ":" : "No matches.") + "</span>" + C.visMatches.slice(0, 12).map(n => '<button class="quiet" data-jump="' + esc(n.id) + '">' + esc(n.label) + "</button>").join("") + "</div>";
+  const lg = [
+    ['<polygon points="9,1 17,9 9,17 1,9" fill="' + RED + '"/>', "Process area"],
+    ['<circle cx="9" cy="9" r="6" fill="' + SLATE + '"/>', "Manufacturer / brand"],
+    ['<circle cx="9" cy="9" r="6" fill="none" stroke="' + SLATE + '" stroke-width="2" stroke-dasharray="3 2"/>', "Manufacturer, ownership not verified"],
+    ['<rect x="3" y="3" width="12" height="12" rx="2" fill="none" stroke="' + SLATE + '" stroke-width="2"/>', "Parent company"],
+    ['<circle cx="9" cy="9" r="6" fill="none" stroke="' + RED + '" stroke-width="2" stroke-dasharray="4 3"/>', "Deal / ownership change"],
+    ['<polygon points="9,2 16,15 2,15" fill="none" stroke="' + RED + '" stroke-width="1.8"/>', "CISA advisory"],
+    ['<line x1="1" y1="9" x2="17" y2="9" stroke="var(--other)" stroke-width="2"/>', "Makes equipment for"],
+    ['<line x1="1" y1="9" x2="17" y2="9" stroke="' + SLATE + '" stroke-width="2"/>', "Owned by"],
+    ['<line x1="1" y1="9" x2="17" y2="9" stroke="' + RED + '" stroke-width="2" stroke-dasharray="4 3"/>', "Deal or pending acquisition"],
+  ];
+  h += '<div class="legend">' + lg.map(l => '<div><svg width="18" height="18" viewBox="0 0 18 18">' + l[0] + "</svg><span>" + esc(l[1]) + "</span></div>").join("") + "</div>";
+  document.getElementById("g-controls").innerHTML = h;
+}
+
+let curC = null, curPos = null;
+function renderGraph(C) {
+  const el = document.getElementById("g-svg");
+  const focus = S.hov || S.sel;
+  let svg = "";
+  if (C.selAreas.length === 0) {
+    el.innerHTML = "<p>Turn on at least one process area to draw the graph.</p>";
+  } else if (C.overview) {
+    const hubAreas = AREAS.filter(a => S.areaSel[a[0]]);
+    svg = '<svg class="graph" viewBox="0 0 ' + W + " " + H + '">';
+    if (hubAreas.length > 1) svg += '<ellipse cx="' + W / 2 + '" cy="' + (H / 2 - 20) + '" rx="400" ry="310" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 6"/>';
+    svg += '<text x="' + W / 2 + '" y="' + (H / 2 - 28) + '" text-anchor="middle" font-size="16" font-weight="600" fill="var(--text)">Area overview</text>';
+    svg += '<text x="' + W / 2 + '" y="' + (H / 2 - 6) + '" text-anchor="middle" font-size="12" fill="var(--muted)">' + C.selAreas.length + " areas · " + C.vNodes.filter(n => n.kind === "m").length + " manufacturers</text>";
+    svg += '<text x="' + W / 2 + '" y="' + (H / 2 + 14) + '" text-anchor="middle" font-size="12" fill="var(--muted)">Click an area to open its manufacturers</text>';
+    hubAreas.forEach((a, i) => {
+      const t = -Math.PI / 2 + (2 * Math.PI * i) / Math.max(1, hubAreas.length);
+      const rr = hubAreas.length <= 1 ? 0 : 1;
+      const px = W / 2 + rr * 400 * Math.cos(t), py = H / 2 - 20 + rr * 310 * Math.sin(t);
+      const cnt = MFRS.filter(m => (S.showNV || m.own !== "n") && m.prod.some(pp => pp[0] === a[0])).length;
+      svg += '<g data-hub="' + a[0] + '" style="cursor:pointer"><circle cx="' + px + '" cy="' + py + '" r="26" fill="transparent"/>' +
+        (S.sel === a[0] ? '<circle cx="' + px + '" cy="' + py + '" r="21" fill="none" stroke="var(--text)" stroke-width="1.5"/>' : "") +
+        '<polygon points="' + px + "," + (py - 15) + " " + (px + 15) + "," + py + " " + px + "," + (py + 15) + " " + (px - 15) + "," + py + '" fill="' + RED + '" stroke="' + RED + '" stroke-width="2"/>' +
+        '<text x="' + px + '" y="' + (py + 32) + '" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text)" stroke="var(--bg)" stroke-width="3" style="paint-order:stroke">' + esc(a[1]) + "</text>" +
+        '<text x="' + px + '" y="' + (py + 48) + '" text-anchor="middle" font-size="12" fill="var(--muted)" stroke="var(--bg)" stroke-width="3" style="paint-order:stroke">' + cnt + " manufacturer" + (cnt === 1 ? "" : "s") + "</text></g>";
+    });
+    svg += "</svg>";
+    el.innerHTML = svg;
+  } else {
+    const pos = layout(C.detailNodes, C.detailEdges); curPos = pos;
+    const nb = new Set(); C.detailEdges.forEach(e => { if (e.a === focus) nb.add(e.b); if (e.b === focus) nb.add(e.a); });
+    const nMfrShown = C.detailNodes.filter(n => n.kind === "m").length;
+    const labelAll = S.labels === "all" || (S.labels === "auto" && nMfrShown <= LABEL_ALL_MAX);
+    svg = '<svg class="graph" viewBox="0 0 ' + W + " " + H + '">';
+    C.detailEdges.forEach(e => {
+      const a = pos[e.a], b = pos[e.b]; if (!a || !b) return;
+      const on = e.a === focus || e.b === focus; const st = edgeStyle(e.kind);
+      svg += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="' + st.color + '" stroke-width="' + (on ? 2.2 : 1) + '" stroke-opacity="' + (on ? 0.95 : e.kind === "mk" ? 0.3 : 0.55) + '"' + (st.dash ? ' stroke-dasharray="' + st.dash + '"' : "") + "/>";
+    });
+    C.detailNodes.forEach(n => {
+      const p = pos[n.id]; if (!p) return;
+      const isSel = S.sel === n.id, near = n.id === focus || nb.has(n.id), dim = S.hov !== "" && !near, r = nodeR(n, nMfrShown);
+      const showLabel = n.kind === "a" || isSel || near || (labelAll && n.kind !== "c" && n.kind !== "d") || (C.q !== "" && C.matches.has(n.id));
+      const label = n.label.length > 30 && !near && !isSel ? n.label.slice(0, 28) + "…" : n.label;
+      svg += '<g data-node="' + esc(n.id) + '" style="cursor:pointer" opacity="' + (dim ? 0.2 : 1) + '"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (r + 8) + '" fill="transparent"/>' +
+        (isSel ? '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (r + 5) + '" fill="none" stroke="var(--text)" stroke-width="1.5"/>' : "") + shape(n, p[0], p[1], nMfrShown) +
+        (showLabel ? '<text x="' + p[0] + '" y="' + (p[1] + r + 13) + '" text-anchor="middle" font-size="' + (n.kind === "a" ? 13 : 11) + '" font-weight="' + (n.kind === "a" || isSel ? 600 : 400) + '" fill="' + (isSel || n.kind === "a" ? "var(--text)" : "var(--muted)") + '" stroke="var(--bg)" stroke-width="3" style="paint-order:stroke">' + esc(label) + "</text>" : "") + "</g>";
+    });
+    if (S.hov && pos[S.hov] && GBY[S.hov]) {
+      const tx = Math.min(pos[S.hov][0] + 12, W - 330), ty = Math.max(4, pos[S.hov][1] - 34), lab = GBY[S.hov].label;
+      svg += '<g pointer-events="none"><rect x="' + tx + '" y="' + ty + '" width="' + Math.min(320, lab.length * 7 + 16) + '" height="22" rx="4" fill="var(--elev)" stroke="var(--border)"/>' +
+        '<text x="' + (tx + 8) + '" y="' + (ty + 15) + '" font-size="12" fill="var(--text)">' + esc(lab.length > 44 ? lab.slice(0, 42) + "…" : lab) + "</text></g>";
+    }
+    svg += "</svg>";
+    el.innerHTML = svg;
+  }
+  const nM = MFRS.length;
+  document.getElementById("g-note").textContent = C.overview
+    ? "Area overview: " + C.selAreas.length + " process areas on, " + C.vNodes.filter(n => n.kind === "m").length + " of " + nM + " manufacturers and brands in them. Counts are manufacturer counts only and carry no ranking."
+    : "Showing " + C.detailNodes.filter(n => n.kind === "m").length + " of " + nM + " manufacturers and brands, " + C.detailNodes.filter(n => n.kind === "p").length + " parent companies, " + C.detailNodes.filter(n => n.kind === "d").length + " deals and " + C.detailNodes.filter(n => n.kind === "c").length + " advisories across " + C.selAreas.length + " process area" + (C.selAreas.length === 1 ? "" : "s") + (C.q ? ", narrowed to search matches and their direct links" : "") + ".";
+}
+
+function renderRest(C) {
+  const selNode = C.selNode;
+  let d = "";
+  if (selNode.kind === "a") {
+    const inArea = MFRS.filter(m => m.prod.some(p => p[0] === selNode.id)).sort((x, y) => x.label.localeCompare(y.label));
+    d = props([["Type", esc(KIND_NAME.a)], ["Manufacturers and brands in this area", String(inArea.length)]]) +
+      '<div style="margin:8px 0"><button class="quiet" data-only="' + esc(selNode.id) + '">Show only ' + esc(selNode.label) + "</button></div>" +
+      table(["Manufacturer / brand", "Product lines", "Parent / ownership", "WEFTEC booth", "Source", ""], inArea.slice(0, 80).map(m => { const p = m.prod.filter(pp => pp[0] === selNode.id)[0]; return [esc(m.label), esc(p[1]), esc(m.parent), esc(boothText(m.booth, m.booth25, m.nolist)), srcLink(p[2]), showBtn(m.id)]; })) +
+      (inArea.length > 80 ? '<p class="note">First 80 of ' + inArea.length + " shown here alphabetically; the full list is in the table below with this area switched on.</p>" : "");
+  } else if (selNode.kind === "m") {
+    const m = MBY[selNode.id];
+    const items = [["Type", esc(KIND_NAME.m)], ["Process areas", esc(m.prod.map(p => AREA_NAME[p[0]]).join("; "))], ["Parent / ownership", esc(m.parent)], ["Ownership status", esc(OWN_NAME[m.own])], ["WEFTEC booth", esc(boothText(m.booth, m.booth25, m.nolist) || "Not recorded")]];
+    if (m.wname && m.wname !== m.label) items.push(["Name in WEFTEC directory", esc(m.wname)]);
+    d = props(items) + table(["Process area", "Product lines", "Source"], m.prod.map(p => [esc(AREA_NAME[p[0]]), esc(p[1]), srcLink(p[2])])) +
+      (m.news && m.news.length ? table(["Date", "Recent news and notices", "Source"], m.news.map(n => [esc(n[0]), esc(n[1]), srcLink(n[2])])) : "");
+  } else if (selNode.kind === "p") {
+    const p = PBY[selNode.id];
+    const items = [["Type", esc(KIND_NAME.p)], ["Note", esc(p.info)], ["Source", srcLinks(p.src)]];
+    if (p.booth) items.push(["WEFTEC booth", esc(boothText(p.booth, p.booth25))]);
+    if (p.listing && p.wareas) items.push(["Directory listing areas", esc(p.wareas.map(a => AREA_NAME[a]).join("; ") + (p.wname ? " (listed as " + p.wname + ")" : ""))]);
+    d = props(items) + (p.news && p.news.length ? table(["Date", "Recent news and notices", "Source"], p.news.map(n => [esc(n[0]), esc(n[1]), srcLink(n[2])])) : "");
+  } else if (selNode.kind === "d") {
+    const dd = DBY[selNode.id];
+    d = props([["Type", esc(KIND_NAME.d)], ["Date", esc(dd.date)], ["Status", esc(dd.status)], ["What changed", esc(dd.info)], ["Sources", srcLinks(dd.src)]]);
+  } else {
+    const c = CBY[selNode.id];
+    d = props([["Type", esc(KIND_NAME.c)], ["Advisory", A(advUrl(c[0]), c[0])], ["Published by CISA", esc(c[1])], ["Vendor", esc(c[3])], ["Product", esc(c[4])], ["Highest CVSS base score listed", esc(c[5])]]);
+  }
+  const connRows = C.selEdges.filter(e => !(selNode.kind === "m" && e.kind === "mk")).map(e => {
+    const other = GBY[e.a === selNode.id ? e.b : e.a];
+    return [esc(other.label), esc(KIND_NAME[other.kind]), esc(e.a === selNode.id && e.kind === "own" ? "Owns" : e.b === selNode.id && e.kind === "mk" ? "Equipment made by" : EDGE_NAME[e.kind]), esc(e.label), edgeSrc(e), showBtn(other.id)];
+  });
+  document.getElementById("details").innerHTML = "<h2>Selected node details: " + esc(selNode.label) + "</h2>" + d + table(["Connected to", "Type", "Relationship", "Detail", "Source", ""], connRows);
+
+  // table
+  const tableMfrs = MFRS.filter(m => (S.showNV || m.own !== "n") && m.prod.some(p => S.areaSel[p[0]]) && (!C.q || C.matches.has(m.id)));
+  let rows = [], cols;
+  if (S.sortBy === "area") {
+    C.selAreas.forEach(a => {
+      tableMfrs.filter(m => m.prod.some(p => p[0] === a)).sort((x, y) => x.label.localeCompare(y.label)).forEach(m => {
+        const p = m.prod.filter(pp => pp[0] === a)[0];
+        rows.push([esc(AREA_NAME[a]), esc(m.label), esc(p[1]), esc(m.parent), esc(boothText(m.booth, m.booth25, m.nolist)), srcLink(p[2]), showBtn(m.id)]);
+      });
+    });
+    cols = ["Process area", "Manufacturer / brand", "Product lines", "Parent / ownership", "WEFTEC booth"];
+  } else if (S.sortBy === "booth") {
+    const bv = m => (m.booth && /^\d/.test(m.booth) ? parseInt(m.booth, 10) : 999999);
+    rows = [...tableMfrs].sort((x, y) => bv(x) - bv(y) || x.label.localeCompare(y.label)).map(m => [esc(boothText(m.booth, m.booth25, m.nolist)), esc(m.label), esc(m.prod.map(p => AREA_NAME[p[0]]).join("; ")), esc(m.parent), srcLinks(m.prod.map(p => p[2])), showBtn(m.id)]);
+    cols = ["WEFTEC booth", "Manufacturer / brand", "Process areas", "Parent / ownership"];
+  } else {
+    const list = [...tableMfrs].sort((x, y) => (S.sortBy === "parent" ? x.parent.localeCompare(y.parent) || x.label.localeCompare(y.label) : x.label.localeCompare(y.label)));
+    rows = list.map(m => {
+      const row = S.sortBy === "parent" ? [esc(m.parent), esc(m.label)] : [esc(m.label), esc(m.parent)];
+      row.push(esc(m.prod.map(p => AREA_NAME[p[0]]).join("; ")), esc(m.prod.map(p => p[1]).filter((t, i, arr) => arr.indexOf(t) === i).join("; ")), esc(boothText(m.booth, m.booth25, m.nolist)));
+      row.push(srcLinks(m.prod.map(p => p[2])), showBtn(m.id));
+      return row;
+    });
+    cols = S.sortBy === "parent" ? ["Parent / ownership", "Manufacturer / brand", "Process areas", "Product lines", "WEFTEC booth"] : ["Manufacturer / brand", "Parent / ownership", "Process areas", "Product lines", "WEFTEC booth"];
+  }
+  cols = cols.concat(["Source", ""]);
+  const pages = Math.max(1, Math.ceil(rows.length / TABLE_PAGE));
+  const curPage = Math.min(S.page, pages - 1);
+  const pageRows = rows.slice(curPage * TABLE_PAGE, curPage * TABLE_PAGE + TABLE_PAGE);
+  document.getElementById("table").innerHTML = "<h2>Manufacturers by process area</h2><p class=\"caption\">Follows the process-area switches, the not-verified switch and the search box above. Show selects the node. " + TABLE_PAGE + " rows per page.</p>" +
+    '<div style="margin-bottom:12px"><span class="seg">' + [["area", "By process area"], ["name", "By manufacturer"], ["parent", "By parent"], ["booth", "By booth"]].map(o => '<button data-sort="' + o[0] + '"' + (S.sortBy === o[0] ? ' class="on"' : "") + ">" + o[1] + "</button>").join("") + "</span></div>" +
+    table(cols, pageRows) +
+    (pages > 1 ? '<div class="pager"><button class="quiet" data-act="prev"' + (curPage === 0 ? " disabled" : "") + '>Previous</button><span>Page ' + (curPage + 1) + " of " + pages + " · " + rows.length + ' rows</span><button class="quiet" data-act="next"' + (curPage >= pages - 1 ? " disabled" : "") + ">Next</button></div>" : "");
+
+  const vDeals = DEALS.filter(dd => (dd.tg.length ? dd.tg.some(t => C.visible.has(t)) : C.visible.has(dd.by)) || dd.tg.some(t => C.visible.has(t)) || C.visible.has(dd.by));
+  document.getElementById("deals").innerHTML = '<h2>Deals and ownership changes</h2><p class="caption">2025-2026 deals from the baseline that touch manufacturers in the selected areas.</p>' +
+    table(["Date", "Deal", "Status", "What changed", "Source", ""], vDeals.map(dd => [esc(dd.date), esc(dd.label), esc(dd.status), esc(dd.info), srcLinks(dd.src), showBtn(dd.id)]));
+
+  const vAdv = ADV.filter(c => C.visible.has(c[2]) || (C.overview && C.selAreas.some(a => MBY[c[2]] && MBY[c[2]].prod.some(p => p[0] === a))));
+  document.getElementById("cisa").innerHTML = '<h2>CISA ICS advisories for vendors in the graph</h2><p class="caption">Selected advisories from the baseline (Jan to Dec 10, 2026) whose vendor is a manufacturer in the selected areas. Score is the highest CVSS base score listed in the advisory; 9.0 and above shown as critical. Turn on the CISA switch to draw them in the graph.</p>' +
+    table(["Advisory", "Published", "Vendor", "Product", "Max CVSS", ""], vAdv.map(c => [A(advUrl(c[0]), c[0]), esc(c[1]), esc(c[3]), esc(c[4]), { html: esc(c[5]), crit: Number(c[5]) >= 9 }, showBtn(c[0])])) +
+    "<p>The baseline's other advisories (CyberPower, WAGO, AutomationDirect, Dorsett Controls, Moxa, Red Lion, mySCADA, Pyramid Solutions, Advantech) name vendors not in this roster, so they are not drawn here.</p>";
+
+  const nM = MFRS.length, nP = PARENTS.length, nD = DEALS.length, nC = ADV.length;
+  const nNV = MFRS.filter(m => m.own === "n").length, nS = MFRS.filter(m => m.own === "s").length;
+  const nBooth = MFRS.filter(m => !!m.booth && m.booth !== "Not in 2026 list").length, nNoList = MFRS.filter(m => !!m.nolist).length;
+  document.getElementById("gaps").innerHTML = "<h2>Gaps</h2><ol>" + [
+    "Ownership is not verified for " + nNV + " of " + nM + " manufacturers and brands, and " + nS + " more rest only on the company's own site.",
+    "Product lines are not yet researched for most roster-only exhibitors; their area comes from the baseline's classification of the WEFTEC directory.",
+    nNoList + " first-pass baseline manufacturers have no matching WEFTEC 2026 listing, so they have no booth.",
+    "Six roster rows come from the WEFTEC 2025 printed program and are marked 'Not in 2026 list'.",
+    "Only four Southern California service locations are confirmed. SOCWA's installed-equipment inventory is not populated yet, so nothing is flagged as equipment SOCWA runs.",
+    "Market share is not shown: no neutral sourced figure was collected, and node size carries no meaning.",
+  ].map(t => "<li>" + esc(t) + "</li>").join("") + "</ol>";
+  const mets = [
+    [nM, "Manufacturers and brands", nNV + " with ownership not verified"], [nP, "Parent-only companies", "plus manufacturers that also own brands"],
+    [AREAS.length, "Process areas", "14 plus Other / Collection"], [nBooth, "Manufacturers with a WEFTEC 2026 booth", ""],
+    [nD, "Deals and ownership changes", "Jun 2025 to Dec 2026"], [nC, "CISA advisories", "vendors in this roster"],
+    [GEDGES.length, "Links", GEDGES.filter(e => e.kind === "mk").length + " makes-for, " + GEDGES.filter(e => e.kind === "own").length + " owned-by"],
+  ];
+  document.getElementById("about").innerHTML = "<h2>About the data</h2><p>The graph carries " + GNODES.length + " nodes and " + GEDGES.length + " links. Every manufacturer, parent, deal and advisory traces to a cited source carried from the Market Watch baseline; roster-only exhibitors cite the WEFTEC 2026 exhibitor listing. The data sits in one block at the top of this file, so a refreshed roster replaces that block without touching the graph code.</p>" +
+    (ROSTER_SRC >= 0 ? "<p>Roster source: " + srcLink(ROSTER_SRC) + ".</p>" : "") +
+    '<div class="metrics">' + mets.map(m => '<div class="metric"><b>' + m[0] + "</b>" + esc(m[1]) + (m[2] ? '<br><span>' + esc(m[2]) + "</span>" : "") + "</div>").join("") + "</div>";
+  document.getElementById("sources").innerHTML = '<details><summary>Sources</summary><p class="caption">CISA advisory pages are linked in the advisory table.</p><ol class="srclist">' + SRC.map(u => "<li>" + A(u, host(u) + u.replace(/^https?:\/\/[^/]+/, "").slice(0, 60)) + "</li>").join("") + "</ol></details>";
+}
+
+function render(opts) {
+  if (!built) shell();
+  const C = compute(); curC = C;
+  const keepSearch = opts && opts.keepSearch;
+  const searchEl = document.getElementById("search");
+  const hadFocus = searchEl && document.activeElement === searchEl;
+  const caret = hadFocus ? searchEl.selectionStart : null;
+  renderControls(C);
+  renderGraph(C);
+  renderRest(C);
+  if (hadFocus || keepSearch) { const s = document.getElementById("search"); s.focus(); if (caret !== null) try { s.setSelectionRange(caret, caret); } catch (e) {} }
+}
+
+document.addEventListener("click", ev => {
+  const t = ev.target.closest("button, [data-node], [data-hub]");
+  if (!t) return;
+  if (t.dataset.hub) { setOnly(t.dataset.hub); S.sel = t.dataset.hub; render(); return; }
+  if (t.dataset.node) { S.sel = t.dataset.node; render(); const d = document.getElementById("details"); return; }
+  if (t.dataset.show) { S.sel = t.dataset.show; render(); return; }
+  if (t.dataset.jump) { jump(t.dataset.jump); render(); return; }
+  if (t.dataset.only) { setOnly(t.dataset.only); render(); return; }
+  if (t.dataset.labels) { S.labels = t.dataset.labels; render(); return; }
+  if (t.dataset.sort) { S.sortBy = t.dataset.sort; S.page = 0; render(); return; }
+  const act = t.dataset.act;
+  if (act === "reset") { setOnly("default"); render(); }
+  else if (act === "clear") { const r = {}; AREAS.forEach(a => { r[a[0]] = false; }); S.areaSel = r; S.page = 0; render(); }
+  else if (act === "hubs") { S.forceDetail = false; S.query = ""; render(); }
+  else if (act === "every") { S.forceDetail = true; render(); }
+  else if (act === "prev") { S.page = Math.max(0, S.page - 1); render(); }
+  else if (act === "next") { S.page = S.page + 1; render(); }
+});
+document.addEventListener("change", ev => {
+  const t = ev.target;
+  if (t.id === "quick") { if (t.value !== "custom") setOnly(t.value); render(); }
+  else if (t.id === "jump") { if (t.value) { jump(t.value); render(); } }
+  else if (t.dataset && t.dataset.area) { S.areaSel[t.dataset.area] = t.checked; S.page = 0; render(); }
+  else if (t.dataset && t.dataset.flag) { S[t.dataset.flag] = t.checked; render(); }
+});
+document.addEventListener("input", ev => {
+  if (ev.target.id === "search") { S.query = ev.target.value; S.page = 0; render({ keepSearch: true }); }
+});
+document.addEventListener("mouseover", ev => {
+  const g = ev.target.closest("[data-node], [data-hub]");
+  const id = g ? (g.dataset.node || g.dataset.hub) : "";
+  if (id !== S.hov) { S.hov = id; if (curC) renderGraph(curC); }
+});
+document.getElementById("app").addEventListener("mouseleave", () => { if (S.hov) { S.hov = ""; if (curC) renderGraph(curC); } });
+render();
+</script>
+</body>
+</html>
