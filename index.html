@@ -52,6 +52,68 @@ details summary{cursor:pointer;font-size:19px;font-weight:600;border-bottom:1px 
 .srclist{columns:3;font-size:12.5px;padding-left:18px}
 .pager{display:flex;gap:12px;align-items:center;margin-top:8px;color:var(--muted);font-size:12.5px}
 @media (max-width:720px){.metrics{grid-template-columns:repeat(2,1fr)}.srclist{columns:1}}
+
+.m-only{display:none}
+@media (max-width:760px), (max-width:840px) and (pointer:coarse){
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+main{display:flex;flex-direction:column;padding:12px 12px 72px}
+main>*{min-width:0;max-width:100%}
+h1{font-size:19px;line-height:1.25;margin:0 0 8px;order:0}
+.summary{display:none}
+.callout{order:1;font-size:13.5px;padding:8px 12px}
+.callout-more{display:none}
+.callout.open .callout-more{display:inline}
+.m-only{display:block}
+button.m-only{display:inline-block}
+.toolbar.m-only,.sheet-head.m-only,.drawer-head.m-only{display:flex}
+#more-btn{min-height:0;display:inline-block;padding:12px 10px;margin:-12px -4px -12px 0;background:transparent;border:0;line-height:inherit;font-size:inherit;vertical-align:baseline}
+main>section{order:4;margin-top:22px}
+main>section#graph{order:2;margin-top:10px}
+#graph h2,#graph .caption{display:none}
+nav.toc{order:3;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;margin:10px 0 0;padding-bottom:4px}
+nav.toc a{flex:none;padding:10px 2px}
+nav.toc a[href="#details"]{display:none}
+a{overflow-wrap:anywhere}
+.toolbar{gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.toolbar button{min-height:44px;min-width:44px;padding:6px 10px;font-size:14.5px}
+.toolbar button.filt,button.primary{background:var(--slate);border-color:var(--slate);color:#fff;font-weight:600}
+#g-svg{position:relative;height:70vh;min-height:340px;border:1px solid var(--border);border-radius:8px;overflow:hidden;touch-action:none;background:var(--bg);-webkit-user-select:none;user-select:none}
+#g-svg.ov{touch-action:pan-y}
+#g-svg svg.graph{width:100%;height:100%;margin:0}
+#g-svg p{padding:12px;margin:0}
+#g-note{font-size:12px}
+.backdrop{display:none}
+body.filters-open .backdrop{display:block;position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.4);z-index:25}
+.drawer{position:fixed;left:0;right:0;bottom:0;z-index:30;max-height:84vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--elev);border-top:1px solid var(--border);border-radius:14px 14px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.28);padding:0 14px 28px;transform:translateY(105%);visibility:hidden;transition:transform .2s ease,visibility 0s linear .2s}
+body.filters-open .drawer{transform:none;visibility:visible;transition:transform .2s ease}
+.drawer-head{position:sticky;top:0;z-index:2;background:var(--elev);justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);margin-bottom:12px}
+.drawer-head b{font-size:17px}
+.controls{flex-flow:row wrap;align-items:stretch;gap:12px 10px}
+.field{min-width:0;flex:1 1 100%}
+.controls>button.quiet{flex:1 1 calc(50% - 8px);border-color:var(--border);text-decoration:none}
+select,input[type=search]{font-size:16px;min-height:44px;width:100%}
+button{min-height:44px;padding:8px 12px}
+button.quiet{padding:8px 10px}
+.toggles{gap:0 12px}
+.toggles label{flex:1 1 calc(50% - 6px);min-width:140px;min-height:44px}
+input[type=checkbox]{width:22px;height:22px;flex:none}
+.seg{flex-wrap:wrap}
+.legend{gap:6px 14px}
+main>section#details{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;max-height:52vh;display:flex;flex-direction:column;background:var(--elev);border-top:1px solid var(--border);border-radius:14px 14px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.28);transform:translateY(105%);visibility:hidden;transition:transform .2s ease,visibility 0s linear .2s}
+main>section#details.sheet-open{transform:none;visibility:visible;transition:transform .2s ease}
+.sheet-head{flex:none;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1px solid var(--border)}
+.sheet-head .grab{display:block;width:44px;height:5px;border-radius:3px;background:var(--border)}
+.sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 14px 28px}
+#details h2{font-size:17px}
+.props{grid-template-columns:1fr;gap:0}
+.props dt{margin-top:8px;font-size:12px}
+.tblwrap{max-width:100%;-webkit-overflow-scrolling:touch}
+table{font-size:12.5px}
+td button{min-height:40px}
+.srclist li{overflow-wrap:anywhere}
+.pager{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
@@ -845,7 +907,9 @@ const PARENTS = PAR_ROWS.map(r => {
   if (o.wa) p.wareas = o.wa; if (o.ws !== undefined) p.wsrc = o.ws; if (o.l) p.listing = true; if (o.n) p.news = o.n;
   return p;
 });
-const SLATE = "#4A5866", RED = "#C8102E", W = 1240, H = 860, OVERVIEW_MIN_AREAS = 4, LABEL_ALL_MAX = 45, TABLE_PAGE = 60;
+let W = 1240, H = 860;
+const DW = 1240, DH = 860;
+const SLATE = "#4A5866", RED = "#C8102E", OVERVIEW_MIN_AREAS = 4, LABEL_ALL_MAX = 45, TABLE_PAGE = 60;
 const KIND_NAME = { a: "Process area", m: "Manufacturer / brand", p: "Parent company", d: "Deal or ownership change", c: "CISA ICS advisory" };
 const OWN_NAME = { v: "Parent named in a cited source", s: "Per company site only", n: "Not verified" };
 const EDGE_NAME = { mk: "Makes equipment for", own: "Owned by", pend: "Acquisition pending", acq: "Deal party", tgt: "Deal target", adv: "Advisory for" };
@@ -895,14 +959,14 @@ function boothText(b, b25, nolist) {
 function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return ((h >>> 0) % 10000) / 10000; }
 const layoutCache = {};
 function layout(nodes, edges) {
-  const key = nodes.map(n => n.id).join("|");
+  const key = W + "x" + H + "|" + nodes.map(n => n.id).join("|");
   if (layoutCache[key]) return layoutCache[key];
   const n = nodes.length, idx = {}; nodes.forEach((d, i) => { idx[d.id] = i; });
   const x = new Array(n).fill(W / 2), y = new Array(n).fill(H / 2);
   const pinned = new Array(n).fill(false), placed = new Array(n).fill(false);
   const cx = W / 2, cy = H / 2;
   const areas = nodes.filter(d => d.kind === "a"), m = areas.length;
-  const rx = m <= 1 ? 0 : Math.min(440, 150 * m), ry = m <= 1 ? 0 : Math.min(330, 110 * m);
+  const rx = m <= 1 ? 0 : Math.min(440, 150 * m) * (W / 1240), ry = m <= 1 ? 0 : Math.min(330, 110 * m) * (H / 860);
   areas.forEach((d, i) => { const t = -Math.PI / 2 + (2 * Math.PI * (i + 0.5)) / Math.max(1, m); const j = idx[d.id]; x[j] = cx + rx * Math.cos(t); y[j] = cy + ry * Math.sin(t); pinned[j] = true; placed[j] = true; });
   const E = []; edges.forEach(e => { const a = idx[e.a], b = idx[e.b]; if (a !== undefined && b !== undefined) E.push([a, b, e.kind]); });
   const adj = nodes.map(() => []); E.forEach(e => { adj[e[0]].push(e[1]); adj[e[1]].push(e[0]); });
@@ -942,7 +1006,7 @@ function layout(nodes, edges) {
 }
 const defaultAreas = () => { const r = {}; AREAS.forEach(a => { r[a[0]] = a[0] !== "other"; }); return r; };
 
-const S = { areaSel: defaultAreas(), showPar: true, showDeals: true, showAdv: false, showNV: true, query: "", sel: "pumps", hov: "", sortBy: "area", labels: "auto", forceDetail: false, page: 0 };
+const S = { areaSel: defaultAreas(), showPar: true, showDeals: true, showAdv: false, showNV: true, query: "", sel: "pumps", hov: "", sortBy: "area", labels: "auto", forceDetail: false, page: 0, sheet: false, filtersOpen: false };
 
 function compute() {
   const areaSel = S.areaSel;
@@ -1020,9 +1084,9 @@ function shell() {
   document.getElementById("app").innerHTML =
     '<h1>WWTP equipment manufacturers: knowledge graph</h1>' +
     '<p class="summary">Who makes the equipment in each wastewater treatment process area, who owns them, WEFTEC booths, and which 2025-2026 deals and CISA control-system advisories touch them. Built from the Market Watch baseline and its WEFTEC exhibitor roster, as of ' + esc(AS_OF) + '. Internal research only.</p>' +
-    '<div class="callout"><b>As of ' + esc(AS_OF) + '.</b> A guide to the equipment makers behind our work. No vendor is ranked, scored, recommended or endorsed. Every manufacturer is drawn the same size, positions come from an automatic layout, and list order is by area, booth or alphabetical. "Not verified" means ownership was not confirmed from a source. Booth numbers are WEFTEC 2026 booths from the official 2026 exhibitor listing as classified on the baseline Page; where the baseline recorded a 2025 program booth, it is shown after it. Other / Collection is off by default. Cross-reference to SOCWA\'s installed equipment is pending the Plant Equipment inventory.</div>' +
+    '<div class="callout"><b>As of ' + esc(AS_OF) + '.</b> A guide to the equipment makers behind our work. No vendor is ranked, scored, recommended or endorsed.<span class="callout-more"> Every manufacturer is drawn the same size, positions come from an automatic layout, and list order is by area, booth or alphabetical. "Not verified" means ownership was not confirmed from a source. Booth numbers are WEFTEC 2026 booths from the official 2026 exhibitor listing as classified on the baseline Page; where the baseline recorded a 2025 program booth, it is shown after it. Other / Collection is off by default. Cross-reference to SOCWA\'s installed equipment is pending the Plant Equipment inventory.</span> <button type="button" class="quiet m-only" id="more-btn" data-act="more">More</button></div>' +
     '<nav class="toc"><a href="#graph">Interactive graph</a><a href="#details">Selected node details</a><a href="#table">Manufacturers by process area</a><a href="#deals">Deals and ownership changes</a><a href="#cisa">CISA advisories</a><a href="#gaps">Gaps</a><a href="#about">About the data</a><a href="#sources">Sources</a></nav>' +
-    '<section id="graph"><h2>Interactive graph</h2><p class="caption">With four or more areas on, the graph shows one hub per process area with its manufacturer count; click a hub to open that area. With one to three areas on, every manufacturer, parent, deal and link is drawn. Hover a node to see its name and trace its links; click it for details and sources.</p><div id="g-controls"></div><div id="g-svg"></div><p class="note" id="g-note"></p></section>' +
+    '<section id="graph"><h2>Interactive graph</h2><p class="caption">With four or more areas on, the graph shows one hub per process area with its manufacturer count; click a hub to open that area. With one to three areas on, every manufacturer, parent, deal and link is drawn. Hover a node to see its name and trace its links; click it for details and sources.</p><div id="g-toolbar" class="toolbar m-only"></div><div id="g-backdrop" class="backdrop" data-act="closefilters"></div><div id="g-drawer" class="drawer"><div class="drawer-head m-only"><b>Filters</b><button type="button" class="primary" data-act="closefilters">Done</button></div><div id="g-controls"></div></div><div id="g-svg"></div><p class="note" id="g-note"></p></section>' +
     '<section id="details"></section><section id="table"></section><section id="deals"></section><section id="cisa"></section><section id="gaps"></section><section id="about"></section><section id="sources"></section>';
   built = true;
 }
@@ -1045,7 +1109,7 @@ function renderControls(C) {
     '<label><input type="checkbox" data-flag="showNV"' + (S.showNV ? " checked" : "") + ">Include ownership not verified</label>" +
     (!C.overview && C.selAreas.length >= OVERVIEW_MIN_AREAS ? '<button class="quiet" data-act="hubs">Back to area hubs</button>' : "") +
     (C.overview ? '<button class="quiet" data-act="every">Show every node</button>' : "") + "</div>";
-  if (!C.overview) h += '<div style="margin-top:12px"><span class="seg">' + [["auto", "Labels: auto"], ["all", "All labels"], ["hover", "Labels on hover"]].map(o => '<button data-labels="' + o[0] + '"' + (S.labels === o[0] ? ' class="on"' : "") + ">" + o[1] + "</button>").join("") + "</span></div>";
+  if (!C.overview) h += '<div style="margin-top:12px"><span class="seg">' + [["auto", "Labels: auto"], ["all", "All labels"], ["hover", isMobile() ? "Labels on tap" : "Labels on hover"]].map(o => '<button data-labels="' + o[0] + '"' + (S.labels === o[0] ? ' class="on"' : "") + ">" + o[1] + "</button>").join("") + "</span></div>";
   if (C.q) h += '<div class="toggles"><span class="note">' + (C.visMatches.length ? C.visMatches.length + " match" + (C.visMatches.length === 1 ? "" : "es") + ":" : "No matches.") + "</span>" + C.visMatches.slice(0, 12).map(n => '<button class="quiet" data-jump="' + esc(n.id) + '">' + esc(n.label) + "</button>").join("") + "</div>";
   const lg = [
     ['<polygon points="9,1 17,9 9,17 1,9" fill="' + RED + '"/>', "Process area"],
@@ -1065,9 +1129,12 @@ function renderControls(C) {
 let curC = null, curPos = null;
 function renderGraph(C) {
   const el = document.getElementById("g-svg");
+  setCanvas();
   const focus = S.hov || S.sel;
   let svg = "";
-  if (C.selAreas.length === 0) {
+  if (MODE_M) {
+    renderGraphM(C, el);
+  } else if (C.selAreas.length === 0) {
     el.innerHTML = "<p>Turn on at least one process area to draw the graph.</p>";
   } else if (C.overview) {
     const hubAreas = AREAS.filter(a => S.areaSel[a[0]]);
@@ -1121,6 +1188,7 @@ function renderGraph(C) {
   document.getElementById("g-note").textContent = C.overview
     ? "Area overview: " + C.selAreas.length + " process areas on, " + C.vNodes.filter(n => n.kind === "m").length + " of " + nM + " manufacturers and brands in them. Counts are manufacturer counts only and carry no ranking."
     : "Showing " + C.detailNodes.filter(n => n.kind === "m").length + " of " + nM + " manufacturers and brands, " + C.detailNodes.filter(n => n.kind === "p").length + " parent companies, " + C.detailNodes.filter(n => n.kind === "d").length + " deals and " + C.detailNodes.filter(n => n.kind === "c").length + " advisories across " + C.selAreas.length + " process area" + (C.selAreas.length === 1 ? "" : "s") + (C.q ? ", narrowed to search matches and their direct links" : "") + ".";
+  if (MODE_M) document.getElementById("g-note").textContent += " Drag to pan, pinch or use + / - to zoom, tap a node for details.";
 }
 
 function renderRest(C) {
@@ -1155,7 +1223,7 @@ function renderRest(C) {
     const other = GBY[e.a === selNode.id ? e.b : e.a];
     return [esc(other.label), esc(KIND_NAME[other.kind]), esc(e.a === selNode.id && e.kind === "own" ? "Owns" : e.b === selNode.id && e.kind === "mk" ? "Equipment made by" : EDGE_NAME[e.kind]), esc(e.label), edgeSrc(e), showBtn(other.id)];
   });
-  document.getElementById("details").innerHTML = "<h2>Selected node details: " + esc(selNode.label) + "</h2>" + d + table(["Connected to", "Type", "Relationship", "Detail", "Source", ""], connRows);
+  document.getElementById("details").innerHTML = '<div class="sheet-head m-only"><span class="grab"></span><button type="button" class="primary" data-act="closesheet" aria-label="Close details">Close</button></div><div class="sheet-body">' + "<h2>Selected node details: " + esc(selNode.label) + "</h2>" + d + table(["Connected to", "Type", "Relationship", "Detail", "Source", ""], connRows) + "</div>";
 
   // table
   const tableMfrs = MFRS.filter(m => (S.showNV || m.own !== "n") && m.prod.some(p => S.areaSel[p[0]]) && (!C.q || C.matches.has(m.id)));
@@ -1231,23 +1299,33 @@ function render(opts) {
   const hadFocus = searchEl && document.activeElement === searchEl;
   const caret = hadFocus ? searchEl.selectionStart : null;
   renderControls(C);
+  renderToolbar(C);
   renderGraph(C);
   renderRest(C);
+  syncChrome();
   if (hadFocus || keepSearch) { const s = document.getElementById("search"); s.focus(); if (caret !== null) try { s.setSelectionRange(caret, caret); } catch (e) {} }
 }
 
 document.addEventListener("click", ev => {
-  const t = ev.target.closest("button, [data-node], [data-hub]");
+  const t = ev.target.closest("button, [data-node], [data-hub], [data-act]");
   if (!t) return;
-  if (t.dataset.hub) { setOnly(t.dataset.hub); S.sel = t.dataset.hub; render(); return; }
-  if (t.dataset.node) { S.sel = t.dataset.node; render(); const d = document.getElementById("details"); return; }
-  if (t.dataset.show) { S.sel = t.dataset.show; render(); return; }
-  if (t.dataset.jump) { jump(t.dataset.jump); render(); return; }
+  if (Date.now() < suppressUntil && (t.dataset.node || t.dataset.hub)) return;
+  if (t.dataset.hub) { setOnly(t.dataset.hub); S.sel = t.dataset.hub; S.sheet = false; render(); return; }
+  if (t.dataset.node) { openNodeM(t.dataset.node); return; }
+  if (t.dataset.show) { openNodeM(t.dataset.show); return; }
+  if (t.dataset.jump) { jumpM(t.dataset.jump); return; }
   if (t.dataset.only) { setOnly(t.dataset.only); render(); return; }
   if (t.dataset.labels) { S.labels = t.dataset.labels; render(); return; }
   if (t.dataset.sort) { S.sortBy = t.dataset.sort; S.page = 0; render(); return; }
   const act = t.dataset.act;
-  if (act === "reset") { setOnly("default"); render(); }
+  if (act === "more") { const c = document.querySelector(".callout"); const o = c.classList.toggle("open"); t.textContent = o ? "Less" : "More"; }
+  else if (act === "openfilters") { S.filtersOpen = true; syncChrome(); }
+  else if (act === "closefilters") { S.filtersOpen = false; syncChrome(); }
+  else if (act === "closesheet") { S.sheet = false; syncChrome(); }
+  else if (act === "zin") { zoomBy(1.6); }
+  else if (act === "zout") { zoomBy(1 / 1.6); }
+  else if (act === "zreset") { VIEW = null; renderGraph(curC); }
+  else if (act === "reset") { setOnly("default"); render(); }
   else if (act === "clear") { const r = {}; AREAS.forEach(a => { r[a[0]] = false; }); S.areaSel = r; S.page = 0; render(); }
   else if (act === "hubs") { S.forceDetail = false; S.query = ""; render(); }
   else if (act === "every") { S.forceDetail = true; render(); }
@@ -1257,7 +1335,7 @@ document.addEventListener("click", ev => {
 document.addEventListener("change", ev => {
   const t = ev.target;
   if (t.id === "quick") { if (t.value !== "custom") setOnly(t.value); render(); }
-  else if (t.id === "jump") { if (t.value) { jump(t.value); render(); } }
+  else if (t.id === "jump") { if (t.value) jumpM(t.value); }
   else if (t.dataset && t.dataset.area) { S.areaSel[t.dataset.area] = t.checked; S.page = 0; render(); }
   else if (t.dataset && t.dataset.flag) { S[t.dataset.flag] = t.checked; render(); }
 });
@@ -1265,11 +1343,192 @@ document.addEventListener("input", ev => {
   if (ev.target.id === "search") { S.query = ev.target.value; S.page = 0; render({ keepSearch: true }); }
 });
 document.addEventListener("mouseover", ev => {
+  if (isMobile() || (window.matchMedia && window.matchMedia("(hover: none)").matches)) return;
   const g = ev.target.closest("[data-node], [data-hub]");
   const id = g ? (g.dataset.node || g.dataset.hub) : "";
   if (id !== S.hov) { S.hov = id; if (curC) renderGraph(curC); }
 });
 document.getElementById("app").addEventListener("mouseleave", () => { if (S.hov) { S.hov = ""; if (curC) renderGraph(curC); } });
+
+// ===== PHONE LAYOUT (max-width 760px): fixed-size labels, pan/zoom, filter drawer, bottom sheet =====
+const isMobile = () => !!(window.matchMedia && window.matchMedia("(max-width: 760px), (max-width: 840px) and (pointer: coarse)").matches);
+let anyMoved = false, MODE_M = false, VIEW = null, viewKey = "", boxW = 360, boxH = 520, suppressUntil = 0, lastSelSeen = "", settleT = 0;
+const PTR = {}; let G0 = null;
+function setCanvas() {
+  MODE_M = isMobile();
+  const box = document.getElementById("g-svg");
+  if (MODE_M) { boxW = box.clientWidth || 360; boxH = box.clientHeight || 520; W = 1100; H = Math.round(1100 * boxH / boxW); }
+  else { W = DW; H = DH; box.className = ""; }
+}
+function clampView() {
+  const mx = W * 0.5, my = H * 0.5;
+  VIEW.x = Math.max(-mx, Math.min(W + mx - VIEW.w, VIEW.x));
+  VIEW.y = Math.max(-my, Math.min(H + my - VIEW.h, VIEW.y));
+}
+function applyView() {
+  const s = document.querySelector("#g-svg svg.graph");
+  if (s && VIEW) s.setAttribute("viewBox", VIEW.x.toFixed(1) + " " + VIEW.y.toFixed(1) + " " + VIEW.w.toFixed(1) + " " + VIEW.h.toFixed(1));
+}
+function fitView(pos, nodes) {
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  nodes.forEach(n => { const p = pos[n.id]; if (!p) return; x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); });
+  if (x0 > x1) return { x: 0, y: 0, w: W, h: H };
+  let pad = 60, w = W, h = H;
+  for (let i = 0; i < 3; i++) {
+    w = Math.max(x1 - x0 + 2 * pad, W / 14); h = Math.max(y1 - y0 + 2 * pad, H / 14);
+    if (w / h < W / H) w = h * W / H;
+    w = Math.min(w, W); h = w * H / W;
+    pad = Math.max(60, 80 / (boxW / w));
+  }
+  return { x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - h / 2, w: w, h: h };
+}
+function zoomBy(f) {
+  if (!VIEW || !curC || curC.overview) return;
+  const cx = VIEW.x + VIEW.w / 2, cy = VIEW.y + VIEW.h / 2;
+  const nw = Math.max(W / 14, Math.min(W, VIEW.w / f)), nh = nw * H / W;
+  VIEW = { x: cx - nw / 2, y: cy - nh / 2, w: nw, h: nh };
+  clampView(); renderGraph(curC);
+}
+function wrapText(s, max) {
+  const words = s.split(" "), lines = []; let cur = "";
+  words.forEach(w => { if (cur && (cur + " " + w).length > max) { lines.push(cur); cur = w; } else cur = cur ? cur + " " + w : w; });
+  if (cur) lines.push(cur);
+  return lines;
+}
+function renderGraphM(C, el) {
+  if (C.selAreas.length === 0) { el.className = "ov"; el.innerHTML = "<p>Turn on at least one process area (Filters) to draw the graph.</p>"; return; }
+  if (C.overview) {
+    el.className = "ov";
+    const hubAreas = AREAS.filter(a => S.areaSel[a[0]]);
+    const cols = 2, rows = Math.ceil(hubAreas.length / cols), top = 48, cw = boxW / cols, rh = Math.min(78, (boxH - top - 8) / rows);
+    const maxc = Math.max(10, Math.floor((cw - 56) / 6.6));
+    let svg = '<svg class="graph" viewBox="0 0 ' + boxW + " " + boxH + '" preserveAspectRatio="xMidYMin meet">';
+    svg += '<text x="' + boxW / 2 + '" y="20" text-anchor="middle" font-size="15" font-weight="600" fill="var(--text)">Area overview</text>';
+    svg += '<text x="' + boxW / 2 + '" y="38" text-anchor="middle" font-size="12" fill="var(--muted)">' + C.selAreas.length + " areas · " + C.vNodes.filter(n => n.kind === "m").length + " manufacturers · tap an area</text>";
+    hubAreas.forEach((a, i) => {
+      const col = i % cols, row = Math.floor(i / cols), x0 = col * cw, y0 = top + row * rh, cy = y0 + rh / 2;
+      const cnt = MFRS.filter(m => (S.showNV || m.own !== "n") && m.prod.some(pp => pp[0] === a[0])).length;
+      const lines = wrapText(a[1], maxc).slice(0, 3).concat([cnt + " manufacturer" + (cnt === 1 ? "" : "s")]);
+      const lh = 15, ty = cy - (lines.length * lh) / 2 + 11, dx = x0 + 24, sel = S.sel === a[0];
+      svg += '<g data-hub="' + a[0] + '" style="cursor:pointer"><rect x="' + (x0 + 4) + '" y="' + (y0 + 3) + '" width="' + (cw - 8) + '" height="' + (rh - 6) + '" rx="8" fill="var(--panel)" stroke="' + (sel ? "var(--text)" : "var(--border)") + '" stroke-width="' + (sel ? 1.5 : 1) + '"/>' +
+        '<polygon points="' + dx + "," + (cy - 11) + " " + (dx + 11) + "," + cy + " " + dx + "," + (cy + 11) + " " + (dx - 11) + "," + cy + '" fill="' + RED + '" stroke="' + RED + '" stroke-width="2"/>' +
+        lines.map((l, j) => { const last = j === lines.length - 1; return '<text x="' + (x0 + 44) + '" y="' + (ty + j * lh) + '" font-size="' + (last ? 11.5 : 12.5) + '" font-weight="' + (last ? 400 : 600) + '" fill="' + (last ? "var(--muted)" : "var(--text)") + '">' + esc(l) + "</text>"; }).join("") + "</g>";
+    });
+    el.innerHTML = svg + "</svg>";
+    return;
+  }
+  el.className = "";
+  const pos = layout(C.detailNodes, C.detailEdges); curPos = pos;
+  const key = [C.selAreas.join(","), S.showPar, S.showDeals, S.showAdv, S.showNV, C.q, S.forceDetail].join("|");
+  if (!VIEW || key !== viewKey || Math.abs(VIEW.h * W - VIEW.w * H) > 2) { VIEW = fitView(pos, C.detailNodes); viewKey = key; }
+  clampView();
+  const sc = boxW / VIEW.w, ns = 1 / sc, focus = S.sel;
+  const nb = new Set(); C.detailEdges.forEach(e => { if (e.a === focus) nb.add(e.b); if (e.b === focus) nb.add(e.a); });
+  const nMfrShown = C.detailNodes.filter(n => n.kind === "m").length;
+  const nView = C.detailNodes.filter(n => { if (n.kind !== "m" && n.kind !== "p") return false; const p = pos[n.id]; return p && p[0] >= VIEW.x && p[0] <= VIEW.x + VIEW.w && p[1] >= VIEW.y && p[1] <= VIEW.y + VIEW.h; }).length;
+  const crowded = S.labels !== "all" && nView > 24, labelAll = S.labels === "all" || (S.labels === "auto" && !crowded), nearOk = !crowded && S.labels !== "hover";
+  let svg = '<svg class="graph" viewBox="' + VIEW.x.toFixed(1) + " " + VIEW.y.toFixed(1) + " " + VIEW.w.toFixed(1) + " " + VIEW.h.toFixed(1) + '" preserveAspectRatio="xMidYMid meet">';
+  C.detailEdges.forEach(e => {
+    const a = pos[e.a], b = pos[e.b]; if (!a || !b) return;
+    const on = e.a === focus || e.b === focus; const st = edgeStyle(e.kind);
+    svg += '<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '" vector-effect="non-scaling-stroke" stroke="' + st.color + '" stroke-width="' + (on ? (nb.size > 30 ? 1.2 : 2.2) : 1) + '" stroke-opacity="' + (on ? (nb.size > 30 ? 0.5 : 0.95) : e.kind === "mk" ? 0.3 : 0.55) + '"' + (st.dash ? ' stroke-dasharray="' + st.dash + '"' : "") + "/>";
+  });
+  C.detailNodes.forEach(n => {
+    const p = pos[n.id]; if (!p) return;
+    const isSel = S.sel === n.id, near = n.id === focus || nb.has(n.id), r = nodeR(n, nMfrShown);
+    const padU = 50 / sc, inV = p[0] >= VIEW.x - padU && p[0] <= VIEW.x + VIEW.w + padU && p[1] >= VIEW.y - padU && p[1] <= VIEW.y + VIEW.h + padU;
+    const showLabel = isSel || (inV && (n.kind === "a" || (nearOk && near) || (labelAll && n.kind !== "c" && n.kind !== "d") || (C.q !== "" && C.matches.has(n.id))));
+    const label = n.label.length > 30 && !near && !isSel ? n.label.slice(0, 28) + "…" : n.label;
+    svg += '<g data-node="' + esc(n.id) + '" style="cursor:pointer" transform="translate(' + p[0].toFixed(1) + " " + p[1].toFixed(1) + ") scale(" + ns.toFixed(4) + ')"><circle cx="0" cy="0" r="' + (r + 12) + '" fill="transparent"/>' +
+      (isSel ? '<circle cx="0" cy="0" r="' + (r + 5) + '" fill="none" stroke="var(--text)" stroke-width="1.5"/>' : "") + shape(n, 0, 0, nMfrShown) +
+      (showLabel ? '<text x="0" y="' + (r + 15) + '" text-anchor="middle" font-size="' + (n.kind === "a" ? 13 : 12) + '" font-weight="' + (n.kind === "a" || isSel ? 600 : 400) + '" fill="' + (isSel || n.kind === "a" ? "var(--text)" : "var(--muted)") + '" stroke="var(--bg)" stroke-width="3" style="paint-order:stroke">' + esc(label) + "</text>" : "") + "</g>";
+  });
+  el.innerHTML = svg + "</svg>";
+}
+function renderToolbar(C) {
+  const el = document.getElementById("g-toolbar"); if (!el) return;
+  let h = '<button type="button" class="filt" data-act="openfilters">Filters</button>';
+  if (!C.overview && C.selAreas.length) h += '<button type="button" data-act="zout" aria-label="Zoom out">&minus;</button><button type="button" data-act="zin" aria-label="Zoom in">+</button><button type="button" data-act="zreset">Reset view</button>';
+  if (!C.overview) h += C.selAreas.length >= OVERVIEW_MIN_AREAS ? '<button type="button" data-act="hubs">Area hubs</button>' : '<button type="button" data-act="reset">All areas</button>';
+  el.innerHTML = h;
+}
+function syncChrome() {
+  const m = isMobile();
+  document.body.classList.toggle("filters-open", m && S.filtersOpen);
+  const d = document.getElementById("details");
+  if (d) {
+    d.classList.toggle("sheet-open", m && S.sheet);
+    if (S.sel !== lastSelSeen) { lastSelSeen = S.sel; const b = d.querySelector(".sheet-body"); if (b) b.scrollTop = 0; }
+  }
+}
+function revealNode(id) {
+  if (!MODE_M || !VIEW || !curPos || !curPos[id]) return;
+  const box = document.getElementById("g-svg"); if (!box) return;
+  const rc = box.getBoundingClientRect(), sc = boxW / VIEW.w, p = curPos[id];
+  const sy = rc.top + (p[1] - VIEW.y) * sc;
+  const top = Math.max(rc.top, 0) + 30, bottom = window.innerHeight * 0.48 - 30;
+  if (sy > bottom || sy < top) { const target = (top + Math.max(top + 10, bottom)) / 2; VIEW.y += (sy - target) / sc; clampView(); }
+}
+function openNodeM(id) {
+  S.sel = id;
+  if (isMobile()) { S.sheet = true; S.filtersOpen = false; revealNode(id); }
+  render();
+}
+function jumpM(id) {
+  jump(id);
+  if (isMobile()) { S.sheet = true; S.filtersOpen = false; }
+  render();
+  if (isMobile()) { revealNode(id); renderGraph(curC); }
+}
+function snapPtr() {
+  G0 = { view: { x: VIEW.x, y: VIEW.y, w: VIEW.w, h: VIEW.h }, pts: Object.keys(PTR).map(i => ({ id: i, x: PTR[i].x, y: PTR[i].y })), moved: false };
+}
+document.addEventListener("pointerdown", ev => {
+  if (!MODE_M || !VIEW || !curC || curC.overview) return;
+  const box = document.getElementById("g-svg"); if (!box || !box.contains(ev.target)) return;
+  PTR[ev.pointerId] = { x: ev.clientX, y: ev.clientY }; snapPtr();
+});
+document.addEventListener("pointermove", ev => {
+  if (!PTR[ev.pointerId] || !G0 || !VIEW) return;
+  PTR[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+  const ids = Object.keys(PTR), sc0 = boxW / G0.view.w;
+  if (ids.length === 1) {
+    const s = G0.pts.filter(p => p.id === ids[0])[0]; if (!s) return;
+    const dx = ev.clientX - s.x, dy = ev.clientY - s.y;
+    if (!G0.moved && Math.abs(dx) + Math.abs(dy) < 8) return;
+    G0.moved = true;
+    VIEW = { x: G0.view.x - dx / sc0, y: G0.view.y - dy / sc0, w: G0.view.w, h: G0.view.h };
+  } else {
+    const rc = document.getElementById("g-svg").getBoundingClientRect();
+    const p0 = G0.pts.filter(p => p.id === ids[0])[0], p1 = G0.pts.filter(p => p.id === ids[1])[0];
+    if (!p0 || !p1) return;
+    const q0 = PTR[ids[0]], q1 = PTR[ids[1]];
+    const d0 = Math.sqrt((p1.x - p0.x) * (p1.x - p0.x) + (p1.y - p0.y) * (p1.y - p0.y)) || 1;
+    const d1 = Math.sqrt((q1.x - q0.x) * (q1.x - q0.x) + (q1.y - q0.y) * (q1.y - q0.y)) || 1;
+    const nw = Math.max(W / 14, Math.min(W, G0.view.w * d0 / d1)), nh = nw * H / W, sc1 = boxW / nw;
+    const m0x = (p0.x + p1.x) / 2 - rc.left, m0y = (p0.y + p1.y) / 2 - rc.top, m1x = (q0.x + q1.x) / 2 - rc.left, m1y = (q0.y + q1.y) / 2 - rc.top;
+    const wx = G0.view.x + m0x / sc0, wy = G0.view.y + m0y / sc0;
+    VIEW = { x: wx - m1x / sc1, y: wy - m1y / sc1, w: nw, h: nh };
+    G0.moved = true;
+  }
+  clampView(); applyView();
+});
+function endPtr(ev) {
+  if (!PTR[ev.pointerId]) return;
+  delete PTR[ev.pointerId];
+  if (G0 && G0.moved) { suppressUntil = Date.now() + 400; anyMoved = true; }
+  if (Object.keys(PTR).length === 0) {
+    const was = anyMoved; G0 = null; anyMoved = false;
+    if (was) { clearTimeout(settleT); settleT = setTimeout(() => { if (curC && MODE_M) renderGraph(curC); }, 60); }
+  } else if (VIEW) snapPtr();
+}
+document.addEventListener("pointerup", endPtr);
+document.addEventListener("pointercancel", endPtr);
+let lastIW = window.innerWidth, lastMob = isMobile(), resizeT = 0;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeT);
+  resizeT = setTimeout(() => { const m = isMobile(); if (window.innerWidth !== lastIW || m !== lastMob) { lastIW = window.innerWidth; lastMob = m; VIEW = null; render(); } }, 150);
+});
 render();
 </script>
 </body>
